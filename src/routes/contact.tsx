@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { FgLogo } from "@/components/brand/FgLogo";
 import { Toaster } from "@/components/ui/sonner";
+import { emailField, nameField, requiredTextField, validateField } from "@/lib/form-validation";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -49,14 +50,35 @@ const labelClass = "text-[0.65rem] tracking-[0.2em] text-muted-foreground upperc
 
 function Contact() {
   const [sending, setSending] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
+    const name = (form.elements.namedItem("name") as HTMLInputElement).value;
+    const email = (form.elements.namedItem("email") as HTMLInputElement).value;
+    const message = (form.elements.namedItem("message") as HTMLInputElement).value;
+
+    const nextErrors: Record<string, string> = {};
+    const nameError = validateField(nameField, name);
+    const emailError = validateField(emailField, email);
+    const messageError = validateField(requiredTextField("Message"), message);
+
+    if (nameError) nextErrors.name = nameError;
+    if (emailError) nextErrors.email = emailError;
+    if (messageError) nextErrors.message = messageError;
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    setErrors({});
     setSending(true);
     setTimeout(() => {
       setSending(false);
       toast.success("Message sent — we'll get back to you shortly.");
-      (e.target as HTMLFormElement).reset();
+      form.reset();
     }, 600);
   }
 
@@ -118,6 +140,7 @@ function Contact() {
                 Full Name <span className="text-gold">*</span>
               </label>
               <input id="name" name="name" required placeholder="John Smith" className={fieldClass} />
+              {errors.name && <p className="mt-1 text-xs text-en">{errors.name}</p>}
             </div>
             <div>
               <label className={labelClass} htmlFor="email">
@@ -127,10 +150,12 @@ function Contact() {
                 id="email"
                 name="email"
                 type="email"
+                autoComplete="email"
                 required
-                placeholder="example@gmail.com"
+                placeholder="name@example.com"
                 className={fieldClass}
               />
+              {errors.email && <p className="mt-1 text-xs text-en">{errors.email}</p>}
             </div>
             <div>
               <label className={labelClass} htmlFor="company">
@@ -172,6 +197,7 @@ function Contact() {
               placeholder="Tell us how we can help..."
               className={fieldClass}
             />
+            {errors.message && <p className="mt-1 text-xs text-en">{errors.message}</p>}
           </div>
 
           <button

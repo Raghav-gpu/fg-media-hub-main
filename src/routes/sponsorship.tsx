@@ -7,13 +7,14 @@ import { PaymentModule } from "@/components/awards/PaymentModule";
 import { SectionHeader } from "@/components/awards/SectionHeader";
 import { SponsorshipTierCard } from "@/components/awards/SponsorshipTierCard";
 import { fieldClass, labelClass } from "@/components/awards/form-styles";
-import { FeatureGrid } from "@/components/awards/FeatureGrid";
+import { mediaReachHighlights, sponsorshipTiers, type SponsorshipTierId } from "@/data/awards";
 import {
-  INVIGIL_INTRO,
-  mediaReachHighlights,
-  sponsorshipTiers,
-  type SponsorshipTierId,
-} from "@/data/awards";
+  emailField,
+  nameField,
+  phoneField,
+  requiredTextField,
+  validateField,
+} from "@/lib/form-validation";
 import { Toaster } from "@/components/ui/sonner";
 
 export const Route = createFileRoute("/sponsorship")({
@@ -38,6 +39,7 @@ export const Route = createFileRoute("/sponsorship")({
 function Sponsorship() {
   const [selectedTier, setSelectedTier] = useState<SponsorshipTierId | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   function onInquirySubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -45,11 +47,35 @@ function Sponsorship() {
       toast.error("Please select a sponsorship tier first.");
       return;
     }
+
+    const form = e.currentTarget;
+    const company = (form.elements.namedItem("company") as HTMLInputElement).value;
+    const contactName = (form.elements.namedItem("contactName") as HTMLInputElement).value;
+    const contactPhone = (form.elements.namedItem("contactPhone") as HTMLInputElement).value;
+    const contactEmail = (form.elements.namedItem("contactEmail") as HTMLInputElement).value;
+
+    const nextErrors: Record<string, string> = {};
+    const companyError = validateField(requiredTextField("Company name"), company);
+    const nameError = validateField(nameField, contactName);
+    const phoneError = validateField(phoneField, contactPhone);
+    const emailError = validateField(emailField, contactEmail);
+
+    if (companyError) nextErrors.company = companyError;
+    if (nameError) nextErrors.contactName = nameError;
+    if (phoneError) nextErrors.contactPhone = phoneError;
+    if (emailError) nextErrors.contactEmail = emailError;
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    setErrors({});
     setSubmitting(true);
     setTimeout(() => {
       setSubmitting(false);
       toast.success("Inquiry submitted. Our team will contact you shortly.");
-      (e.target as HTMLFormElement).reset();
+      form.reset();
     }, 600);
   }
 
@@ -115,21 +141,6 @@ function Sponsorship() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
-        <SectionHeader
-          overline="Discover InViGIL"
-          title={
-            <>
-              Intelligence Beyond <span className="italic text-gold">Vision</span>
-            </>
-          }
-          description={INVIGIL_INTRO}
-        />
-        <div className="mt-10">
-          <FeatureGrid />
-        </div>
-      </section>
-
       <section className="mx-auto max-w-7xl px-6 pb-28">
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
           <PaymentModule selectedTier={selectedTier} />
@@ -150,6 +161,7 @@ function Sponsorship() {
                   Company Name <span className="text-gold">*</span>
                 </label>
                 <input id="company" name="company" required className={fieldClass} />
+                {errors.company && <p className="mt-1 text-xs text-en">{errors.company}</p>}
               </div>
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
@@ -157,12 +169,28 @@ function Sponsorship() {
                     Contact Person <span className="text-gold">*</span>
                   </label>
                   <input id="contactName" name="contactName" required className={fieldClass} />
+                  {errors.contactName && (
+                    <p className="mt-1 text-xs text-en">{errors.contactName}</p>
+                  )}
                 </div>
                 <div>
                   <label className={labelClass} htmlFor="contactPhone">
                     Phone <span className="text-gold">*</span>
                   </label>
-                  <input id="contactPhone" name="contactPhone" required className={fieldClass} />
+                  <input
+                    id="contactPhone"
+                    name="contactPhone"
+                    type="tel"
+                    inputMode="numeric"
+                    autoComplete="tel"
+                    placeholder="10-digit mobile number"
+                    maxLength={15}
+                    required
+                    className={fieldClass}
+                  />
+                  {errors.contactPhone && (
+                    <p className="mt-1 text-xs text-en">{errors.contactPhone}</p>
+                  )}
                 </div>
               </div>
               <div>
@@ -173,9 +201,14 @@ function Sponsorship() {
                   id="contactEmail"
                   name="contactEmail"
                   type="email"
+                  autoComplete="email"
+                  placeholder="name@example.com"
                   required
                   className={fieldClass}
                 />
+                {errors.contactEmail && (
+                  <p className="mt-1 text-xs text-en">{errors.contactEmail}</p>
+                )}
               </div>
               {selectedTier && (
                 <div className="rounded-xl border border-gold/25 bg-gold/[0.06] px-4 py-3 text-sm">

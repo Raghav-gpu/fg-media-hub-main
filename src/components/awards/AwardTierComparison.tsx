@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { signatureTiers } from "@/data/awards";
 
-export function AwardTierComparison() {
+export function AwardTierComparison({ showCta = true }: { showCta?: boolean }) {
   return (
     <div className="grid items-stretch gap-6 lg:grid-cols-3">
       {signatureTiers.map((tier) => {
@@ -51,16 +51,18 @@ export function AwardTierComparison() {
               ))}
             </ul>
 
-            <Link
-              to="/nominate"
-              className={`mt-8 block w-full rounded-xl py-3.5 text-center text-sm font-semibold transition-opacity hover:opacity-90 ${
-                featured
-                  ? "bg-gold text-primary-foreground"
-                  : "border border-gold/40 text-gold hover:bg-gold/10"
-              }`}
-            >
-              Nominate Now
-            </Link>
+            {showCta && (
+              <Link
+                to="/nominate"
+                className={`mt-8 block w-full rounded-xl py-3.5 text-center text-sm font-semibold transition-opacity hover:opacity-90 ${
+                  featured
+                    ? "bg-gold text-primary-foreground"
+                    : "border border-gold/40 text-gold hover:bg-gold/10"
+                }`}
+              >
+                Nominate Now
+              </Link>
+            )}
           </article>
         );
       })}

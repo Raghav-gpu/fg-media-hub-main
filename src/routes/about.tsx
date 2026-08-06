@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Eye, Heart, Target } from "lucide-react";
+import { InvigilSection } from "@/components/awards/InvigilSection";
 import { fgBrand } from "@/data/brands";
 
 export const Route = createFileRoute("/about")({
@@ -166,6 +167,12 @@ function About() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="border-y border-border bg-surface/40 py-20 md:py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <InvigilSection />
+        </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-6 pb-28">

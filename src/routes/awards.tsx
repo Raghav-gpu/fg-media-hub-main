@@ -2,12 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AwardTierComparison } from "@/components/awards/AwardTierComparison";
 import { CtaRow } from "@/components/awards/CtaRow";
 import { ExcellenceMarquee } from "@/components/awards/ExcellenceMarquee";
-import { FeatureGrid } from "@/components/awards/FeatureGrid";
 import { InfluencerBlock } from "@/components/awards/InfluencerBlock";
 import { PageHero } from "@/components/awards/PageHero";
 import { ProcessTimeline } from "@/components/awards/ProcessTimeline";
 import { SectionHeader } from "@/components/awards/SectionHeader";
-import { AWARDS_TAGLINE, INVIGIL_INTRO } from "@/data/awards";
+import { AWARDS_TAGLINE } from "@/data/awards";
 
 export const Route = createFileRoute("/awards")({
   head: () => ({
@@ -46,21 +45,6 @@ function Awards() {
           className="justify-center"
         />
       </PageHero>
-
-      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
-        <SectionHeader
-          overline="InViGIL Global Launch"
-          title={
-            <>
-              The Future of <span className="italic text-gold">Media & Commerce</span>
-            </>
-          }
-          description={INVIGIL_INTRO}
-        />
-        <div className="mt-10">
-          <FeatureGrid />
-        </div>
-      </section>
 
       <section className="border-y border-border bg-surface/50 py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">

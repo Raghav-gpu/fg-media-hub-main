@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Mail, MessageCircle } from "lucide-react";
+import { NominateBrief } from "@/components/awards/NominateBrief";
+import { NominateFormExtras } from "@/components/awards/NominateFormExtras";
 import { NominationWizard } from "@/components/awards/NominationWizard";
-import { PageHero } from "@/components/awards/PageHero";
-import { NOMINATION_CONTACT } from "@/data/awards";
+import { heroImages } from "@/data/awards";
 import { Toaster } from "@/components/ui/sonner";
 
 export const Route = createFileRoute("/nominate")({
@@ -28,41 +28,31 @@ function Nominate() {
   return (
     <>
       <Toaster />
-      <PageHero
-        variant="nominate"
-        overline="Official Portal"
-        title={
-          <>
-            HIT Awards <span className="italic text-gold">Nomination Portal</span>
-          </>
-        }
-        subtitle="Recommend individuals, companies, startups, and projects with remarkable achievements for the esteemed HIT Awards."
-      >
-        <div className="flex flex-wrap gap-2">
-          {NOMINATION_CONTACT.emails.map((email) => (
-            <a
-              key={email}
-              href={`mailto:${email}`}
-              className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card/60 px-4 py-2 text-xs text-muted-foreground backdrop-blur-sm transition-colors hover:border-gold/30 hover:text-foreground"
-            >
-              <Mail className="h-3.5 w-3.5 text-gold" />
-              {email}
-            </a>
-          ))}
-          <a
-            href={NOMINATION_CONTACT.whatsappLink}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card/60 px-4 py-2 text-xs text-muted-foreground backdrop-blur-sm transition-colors hover:border-gold/30 hover:text-foreground"
-          >
-            <MessageCircle className="h-3.5 w-3.5 text-gold" />
-            WhatsApp {NOMINATION_CONTACT.whatsapp}
-          </a>
-        </div>
-      </PageHero>
+      <section className="relative overflow-hidden border-b border-border">
+        <img
+          src={heroImages.nominate}
+          alt=""
+          aria-hidden
+          width={1920}
+          height={1080}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/40 via-background/90 to-background" />
 
-      <section className="mx-auto max-w-3xl px-6 pb-28 pt-4">
-        <NominationWizard />
+        <div className="relative mx-auto max-w-7xl px-6 py-10 md:py-14 lg:py-16">
+          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] lg:gap-12 xl:gap-16">
+            <div className="order-2 lg:order-1">
+              <NominateBrief />
+            </div>
+
+            <div className="order-1 flex flex-col gap-6 lg:order-2">
+              <div className="lg:sticky lg:top-24 lg:self-start">
+                <NominationWizard />
+              </div>
+              <NominateFormExtras />
+            </div>
+          </div>
+        </div>
       </section>
     </>
   );

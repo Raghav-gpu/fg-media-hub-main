@@ -2,7 +2,7 @@ import { invigilFeatures } from "@/data/awards";
 
 export function FeatureGrid() {
   return (
-    <div className="grid gap-6 md:grid-cols-3">
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {invigilFeatures.map((f) => (
         <article
           key={f.title}

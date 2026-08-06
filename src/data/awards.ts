@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Award, Globe, Network, Brain, Layers, Store } from "lucide-react";
+import { Award, Globe, Network, Brain, Layers, Store, Home, ShieldCheck } from "lucide-react";
 import heroAwards from "@/assets/award_hero.jpg";
 import heroCity from "@/assets/hero-city.jpg";
 
@@ -114,20 +114,32 @@ export const invigilFeatures = [
   {
     icon: Brain,
     color: "text-teaser",
-    title: "ViERA Engine Core",
-    text: "Powered by Virtual Intelligence Enabled Real Avatar verification and a proprietary Fact Score Engine.",
+    title: "Core Engines",
+    text: "Powered by ViERA verification and a proprietary Fact Score Engine, with deterministically calculated payouts every 5 minutes.",
   },
   {
     icon: Layers,
     color: "text-gold",
     title: "Spatial Evidentiary Journalism",
-    text: "Integrates AR, WebXR, and multimodal RAG pipelines to project 3D investigative scenes into physical environments.",
+    text: "AR, WebXR, and multimodal RAG pipelines project 3D investigative scenes directly into physical living environments.",
   },
   {
     icon: Store,
     color: "text-ka",
     title: "The Show Room & Events Engine",
-    text: "Digital storefront with autonomous ViERA Business Manager, Tharangam podcasts, and C2PA-verified event ticketing.",
+    text: "Digital storefront with an autonomous ViERA Business Manager, Tharangam podcasts, E-Papers, and C2PA-verified event ticketing.",
+  },
+  {
+    icon: Home,
+    color: "text-te",
+    title: "ViERA Family & Smart Home IoT",
+    text: "Connects family micro-networks to smart appliances and enables Smart TV tuitions with real-time AR posture and focus telemetry.",
+  },
+  {
+    icon: ShieldCheck,
+    color: "text-en",
+    title: "Comprehensive Governance",
+    text: "Omni-channel Ads Manager, automated deepfake penalty loops, and a cascading legal defense matrix up to the Supreme Court.",
   },
 ] as const;
 
@@ -302,7 +314,9 @@ export const paymentDetails = {
 };
 
 export const INVIGIL_INTRO =
-  "InViGIL is the world's first decentralized media, commerce, spatial journalism, and event management ecosystem — anchored to the ViERA Engine Core, shifting economic incentives toward high-integrity content generation.";
+  "InViGIL is the world's first and most advanced decentralized media, commerce, spatial journalism, and event management ecosystem. By replacing opaque, clickbait-driven legacy models with an architecture anchored to the ViERA Engine Core and an immutable PostgreSQL ledger, InViGIL shifts economic incentives strictly toward high-integrity content generation based on Truth, Telemetry, and Real-World Impact.";
+
+export const invigilPillars = ["Truth", "Telemetry", "Real-World Impact"] as const;
 
 export const INFLUENCER_INTRO =
   "The HIT ViERA National Jury will identify and recognise the Top 100 Influencers of India 2026 across business, entrepreneurship, technology, governance, education, healthcare, media, arts, sports, innovation and social leadership.";

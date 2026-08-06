@@ -8,32 +8,40 @@ import { z } from "zod";
 import { FileDropzone } from "@/components/awards/FileDropzone";
 import { fieldClass, labelClass } from "@/components/awards/form-styles";
 import { nominationCategories, nomineeTypes, publicationOptions } from "@/data/awards";
+import {
+  emailField,
+  nameField,
+  optionalUrlField,
+  phoneField,
+  requiredTextField,
+} from "@/lib/form-validation";
 
 const wordCount = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 
 const schema = z.object({
-  nominatorName: z.string().min(1, "Full name is required"),
+  nominatorName: nameField,
   nominatorOrg: z.string().optional(),
-  nominatorEmail: z.string().email("Valid email required"),
-  nominatorPhone: z.string().min(10, "Valid phone number required"),
+  nominatorEmail: emailField,
+  nominatorPhone: phoneField,
   relationship: z.string().optional(),
   nomineeType: z.enum(nomineeTypes, { message: "Select a nomination type" }),
-  nomineeName: z.string().min(1, "Nominee name is required"),
+  nomineeName: requiredTextField("Nominee name"),
   nomineeDesignation: z.string().optional(),
-  nomineePhone: z.string().min(10, "Valid contact number required"),
-  nomineeEmail: z.string().email("Valid email required"),
-  nomineeLocation: z.string().min(1, "Location is required"),
+  nomineePhone: phoneField,
+  nomineeEmail: emailField,
+  nomineeLocation: requiredTextField("Location"),
   nomineeSocial: z.string().optional(),
   category: z.enum(nominationCategories, { message: "Select a category" }),
   publications: z.array(z.string()).min(1, "Select at least one publication"),
   executiveSummary: z
     .string()
+    .trim()
     .min(1, "Executive summary is required")
     .refine((v) => wordCount(v) <= 100, "Maximum 100 words"),
-  achievement: z.string().min(1, "Achievement description is required"),
+  achievement: requiredTextField("Achievement description"),
   impact: z.string().optional(),
   futureGoals: z.string().optional(),
-  altVideoLink: z.string().optional(),
+  altVideoLink: optionalUrlField,
   declaration: z.literal(true, {
     errorMap: () => ({ message: "You must accept the declaration" }),
   }),
@@ -128,7 +136,7 @@ export function NominationWizard() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="rounded-3xl border border-border bg-surface p-8 md:p-12"
+      className="rounded-3xl border border-border bg-surface p-6 shadow-2xl shadow-black/20 sm:p-8 md:p-10 lg:p-12"
     >
       <nav aria-label="Nomination steps" className="mb-10">
         <div className="flex gap-1">
@@ -172,6 +180,8 @@ export function NominationWizard() {
             <input
               id="nominatorEmail"
               type="email"
+              autoComplete="email"
+              placeholder="name@example.com"
               {...register("nominatorEmail")}
               className={fieldClass}
             />
@@ -183,7 +193,16 @@ export function NominationWizard() {
             <label className={labelClass} htmlFor="nominatorPhone">
               Phone / WhatsApp <span className="text-gold">*</span>
             </label>
-            <input id="nominatorPhone" {...register("nominatorPhone")} className={fieldClass} />
+            <input
+              id="nominatorPhone"
+              type="tel"
+              inputMode="numeric"
+              autoComplete="tel"
+              placeholder="10-digit mobile number"
+              maxLength={15}
+              {...register("nominatorPhone")}
+              className={fieldClass}
+            />
             {errors.nominatorPhone && (
               <p className="mt-1 text-xs text-en">{errors.nominatorPhone.message}</p>
             )}
@@ -256,7 +275,16 @@ export function NominationWizard() {
               <label className={labelClass} htmlFor="nomineePhone">
                 Contact Number <span className="text-gold">*</span>
               </label>
-              <input id="nomineePhone" {...register("nomineePhone")} className={fieldClass} />
+              <input
+                id="nomineePhone"
+                type="tel"
+                inputMode="numeric"
+                autoComplete="tel"
+                placeholder="10-digit mobile number"
+                maxLength={15}
+                {...register("nomineePhone")}
+                className={fieldClass}
+              />
               {errors.nomineePhone && (
                 <p className="mt-1 text-xs text-en">{errors.nomineePhone.message}</p>
               )}
@@ -268,6 +296,8 @@ export function NominationWizard() {
               <input
                 id="nomineeEmail"
                 type="email"
+                autoComplete="email"
+                placeholder="name@example.com"
                 {...register("nomineeEmail")}
                 className={fieldClass}
               />
@@ -442,10 +472,14 @@ export function NominationWizard() {
             </label>
             <input
               id="altVideoLink"
+              type="url"
               {...register("altVideoLink")}
-              placeholder="YouTube or Google Drive link"
+              placeholder="https://youtube.com/... or Google Drive link"
               className={fieldClass}
             />
+            {errors.altVideoLink && (
+              <p className="mt-1 text-xs text-en">{errors.altVideoLink.message}</p>
+            )}
           </div>
         </div>
       )}

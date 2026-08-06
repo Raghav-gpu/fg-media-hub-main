@@ -41,13 +41,21 @@ export function Nav() {
           ))}
         </nav>
 
-        <button
-          aria-label="Toggle menu"
-          onClick={() => setOpen((v) => !v)}
-          className="ml-auto rounded-lg border border-border p-2 lg:hidden"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="ml-auto flex items-center gap-3">
+          <Link
+            to="/nominate"
+            className="hidden rounded-xl bg-gold px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 lg:inline-flex"
+          >
+            Nominate
+          </Link>
+          <button
+            aria-label="Toggle menu"
+            onClick={() => setOpen((v) => !v)}
+            className="rounded-lg border border-border p-2 lg:hidden"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {open && (
@@ -63,6 +71,13 @@ export function Nav() {
               {l.label}
             </Link>
           ))}
+          <Link
+            to="/nominate"
+            onClick={() => setOpen(false)}
+            className="mt-2 block rounded-xl bg-gold px-4 py-3 text-center text-sm font-semibold text-primary-foreground"
+          >
+            Nominate
+          </Link>
         </nav>
       )}
     </header>
