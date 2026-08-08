@@ -10,7 +10,7 @@ import {
   Star,
   Zap,
 } from "lucide-react";
-import { ContentCard, IconBadge, PageHeader, PageSection } from "@/components/site/PageLayout";
+import { ContentCard, IconBadge, PageSection, SectionTitle, SitePageHero } from "@/components/site/PageLayout";
 
 export const Route = createFileRoute("/viera")({
   head: () => ({
@@ -76,66 +76,62 @@ const rows = [
 function Viera() {
   return (
     <div className="animate-fade-in">
-      <section className="relative overflow-hidden pt-10 pb-16">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--viera)_18%,transparent),transparent_60%)]" />
-        <div className="relative mx-auto max-w-4xl px-6 text-center">
-          <div className="relative mx-auto flex h-48 w-48 items-center justify-center overflow-hidden rounded-full border border-viera/30 bg-card shadow-[var(--shadow-elegant)] md:h-52 md:w-52">
+      <SitePageHero
+        tone="viera"
+        leading={
+          <div className="relative mx-auto mb-6 flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border border-viera/30 bg-card shadow-[var(--shadow-elegant)] md:h-36 md:w-36">
             <div className="absolute inset-0 animate-[spin_60s_linear_infinite] bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10" />
             <div className="relative z-10 text-center">
-              <Activity className="mx-auto mb-3 h-14 w-14 text-viera" />
-              <span className="text-2xl font-black tracking-widest">ViERA</span>
+              <Activity className="mx-auto mb-2 h-12 w-12 text-viera" />
+              <span className="text-xl font-black tracking-widest">ViERA</span>
             </div>
           </div>
-
-          <span className="mt-10 inline-flex items-center gap-2 rounded-full border border-viera/40 bg-viera/15 px-5 py-2 text-[0.68rem] tracking-[0.22em]">
+        }
+        badge={
+          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-viera/40 bg-viera/15 px-5 py-2 text-[0.68rem] tracking-[0.22em]">
             <span className="h-1.5 w-1.5 rounded-full bg-viera" />
             VIRTUAL INTELLIGENCE ENABLED REAL ACTOR
           </span>
+        }
+        title="ViERA"
+        subtitle="Global Talent, Business & Entertainment Capital — built on Virtual Intelligence Technology that goes many times beyond conventional AI."
+      >
+        <Link
+          to="/technology"
+          className="inline-flex items-center gap-2 rounded-xl bg-viera px-7 py-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
+        >
+          Discover InViGIL <ArrowRight className="h-4 w-4" />
+        </Link>
+        <a
+          href="https://teaser.live"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-7 py-4 text-sm font-semibold transition-colors hover:border-gold/30"
+        >
+          Visit teaser.live <ExternalLink className="h-4 w-4" />
+        </a>
+        <Link
+          to="/contact"
+          className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-7 py-4 text-sm font-semibold transition-colors hover:border-gold/30"
+        >
+          Request Early Access
+        </Link>
+      </SitePageHero>
 
-          <h1 className="mt-8 font-serif text-6xl md:text-8xl">ViERA</h1>
-          <p className="mt-6 font-serif text-2xl italic text-viera md:text-3xl">
-            Global Talent, Business & Entertainment Capital
-          </p>
-          <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Built on Virtual Intelligence Technology — a paradigm-shifting platform that goes many
-            times beyond conventional AI, redefining commerce and human interaction through InViGIL.
-          </p>
-
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link
-              to="/technology"
-              className="inline-flex items-center gap-2 rounded-xl bg-viera px-7 py-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
-            >
-              Discover InViGIL <ArrowRight className="h-4 w-4" />
-            </Link>
-            <a
-              href="https://teaser.live"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-7 py-4 text-sm font-semibold transition-colors hover:border-gold/30"
-            >
-              Visit teaser.live <ExternalLink className="h-4 w-4" />
-            </a>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-7 py-4 text-sm font-semibold transition-colors hover:border-gold/30"
-            >
-              Request Early Access
-            </Link>
-          </div>
-
-          <p className="mt-12 font-serif text-lg italic text-muted-foreground">
-            "Everyone should have a goal in life — To reach the goal, you need ViERA"
-          </p>
-        </div>
-      </section>
+      <p className="mx-auto max-w-2xl px-6 pb-8 text-center text-lg italic text-muted-foreground">
+        &ldquo;Everyone should have a goal in life — To reach the goal, you need ViERA&rdquo;
+      </p>
 
       <PageSection>
-        <p className="section-label">Platform Capabilities</p>
-        <h2 className="mt-4 font-serif text-4xl md:text-5xl">
-          Why <span className="italic text-viera">ViERA</span> is Different
-        </h2>
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <SectionTitle
+          overline="Platform Capabilities"
+          title={
+            <>
+              Why <span className="italic text-viera">ViERA</span> is Different
+            </>
+          }
+        />
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {caps.map((c) => (
             <ContentCard key={c.title} variant="viera">
               <IconBadge icon={c.icon} className={c.color} variant="viera" size="md" />
@@ -150,7 +146,7 @@ function Viera() {
         <div className="fg-card fg-card-viera rounded-3xl p-10">
           <div className="fg-card-inner">
           <p className="text-[0.68rem] tracking-[0.22em] text-viera uppercase">IPS Program</p>
-          <h3 className="mt-4 font-serif text-3xl">Innovations for Progress of the Society</h3>
+          <h3 className="mt-4 text-3xl">Innovations for Progress of the Society</h3>
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
             ViERA Cyber Commandos — preventing fraud, empowering farmers, supporting businesses,
             and building digital communities across India.
@@ -173,7 +169,7 @@ function Viera() {
         <div className="fg-card rounded-3xl p-10">
           <div className="fg-card-inner">
           <p className="section-label">Certifications</p>
-          <h3 className="mt-4 font-serif text-3xl">Legally Protected & Government Recognised</h3>
+          <h3 className="mt-4 text-3xl">Legally Protected & Government Recognised</h3>
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
             Supported by Startup India, Government of India and Karnataka. Multiple Trade Mark
             registrations. Certificate of Incorporation from Ministry of Corporate Affairs.
@@ -193,10 +189,14 @@ function Viera() {
       </section>
 
       <PageSection className="pt-0 pb-28">
-        <h2 className="font-serif text-4xl md:text-5xl">
-          ViERA vs. <span className="italic text-muted-foreground">Conventional AI</span>
-        </h2>
-        <div className="mt-10 overflow-x-auto fg-card rounded-2xl">
+        <SectionTitle
+          title={
+            <>
+              ViERA vs. <span className="italic text-muted-foreground">Conventional AI</span>
+            </>
+          }
+        />
+        <div className="overflow-x-auto fg-card rounded-2xl">
           <div className="fg-card-inner">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead>

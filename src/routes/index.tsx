@@ -12,8 +12,11 @@ import {
 } from "lucide-react";
 import type { ReactElement } from "react";
 import heroOffice from "@/assets/hero_office.jpg";
+import founderPhoto from "@/assets/ramesh.png";
+import { FgLogo } from "@/components/brand/FgLogo";
 import { PublicationLogo } from "@/components/brand/PublicationLogo";
-import { cardLinkClass } from "@/components/site/PageLayout";
+import { cardLinkClass, HeroAccent, SectionTitle } from "@/components/site/PageLayout";
+import { TrustStrip } from "@/components/site/TrustStrip";
 import type { PublicationId } from "@/data/brands";
 
 export const Route = createFileRoute("/")({
@@ -127,7 +130,7 @@ function EcosystemCard({
         <div className="fg-icon-badge mb-6 flex h-14 w-14 items-center justify-center rounded-xl text-gold">
           {icon}
         </div>
-        <h3 className="mb-3 font-serif text-xl font-bold">{title}</h3>
+        <h3 className="mb-3 text-xl">{title}</h3>
         <p className="mb-6 text-sm leading-relaxed text-muted-foreground">{desc}</p>
         <div className="flex items-center text-sm font-semibold text-gold transition-transform duration-300 group-hover:translate-x-2">
           Explore <ChevronRight size={16} className="ml-1" />
@@ -151,6 +154,7 @@ function Index() {
           className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-background via-background/85 to-background" />
+        <div className="absolute inset-0 fg-hero-pattern" />
         <div className="absolute top-1/2 left-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/5 blur-[100px]" />
 
         <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
@@ -161,12 +165,12 @@ function Index() {
             </span>
           </div>
 
-          <h1 className="font-serif text-5xl leading-tight font-bold md:text-7xl">
+          <h1 className="fg-hero-title text-5xl md:text-6xl lg:text-7xl">
             Recognising Excellence. <br className="hidden md:block" />
-            <span className="italic text-gold">Celebrating Vision.</span>
+            <HeroAccent>Celebrating Vision.</HeroAccent>
           </h1>
 
-          <p className="mx-auto mt-8 max-w-3xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+          <p className="mx-auto mt-8 max-w-3xl text-lg font-light leading-relaxed text-muted-foreground md:text-xl">
             Empowering India through world-class Media, groundbreaking Virtual Intelligence
             (InViGIL), and National Recognition.
           </p>
@@ -200,16 +204,17 @@ function Index() {
       </section>
 
       <div className="overflow-hidden border-y border-border bg-surface py-6">
-        <div className="marquee-track flex w-max gap-12 whitespace-nowrap">
+        <div className="marquee-track flex w-max items-center gap-8 whitespace-nowrap">
           {[...marquee, ...marquee].map((m, i) => (
-            <span key={i} className="text-xs tracking-[0.25em] text-muted-foreground">
-              · {m}
+            <span key={i} className="flex items-center gap-8">
+              <span className="marquee-item">{m}</span>
+              <span className="text-gold/50">·</span>
             </span>
           ))}
         </div>
       </div>
 
-      <section className="mx-auto max-w-7xl px-6 py-24">
+      <section className="mx-auto max-w-7xl px-6 py-16 md:py-24">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map(([n, l]) => (
             <div
@@ -217,7 +222,7 @@ function Index() {
               className={`fg-card fg-card-stat fg-card-interactive rounded-2xl px-8 py-12 text-center`}
             >
               <div className="fg-card-inner">
-                <p className="font-serif text-5xl text-gold">{n}</p>
+                <p className="fg-stat text-5xl fg-text-gradient-gold">{n}</p>
                 <p className="mt-3 text-[0.68rem] tracking-[0.2em] text-muted-foreground uppercase">
                   {l}
                 </p>
@@ -225,17 +230,22 @@ function Index() {
             </div>
           ))}
         </div>
+        <TrustStrip className="mt-10" />
       </section>
 
       <section className="border-t border-border bg-surface/50 py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-14 text-center">
-            <p className="section-label">Ecosystem</p>
-            <h2 className="mt-3 font-serif text-4xl md:text-5xl">
-              The FG Media Group <span className="italic text-gold">Ecosystem</span>
-            </h2>
-            <div className="mx-auto mt-4 h-1 w-24 rounded-full bg-gold" />
-          </div>
+          <SectionTitle
+            overline="Ecosystem"
+            title={
+              <span className="flex flex-col items-center gap-4">
+                <FgLogo size="md" showTagline align="center" />
+                <span>
+                  The <HeroAccent>Ecosystem</HeroAccent>
+                </span>
+              </span>
+            }
+          />
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             <EcosystemCard
@@ -267,10 +277,14 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-7xl px-6 py-24">
-        <p className="section-label">Our Portfolio</p>
-        <h2 className="mt-4 font-serif text-5xl md:text-6xl">
-          Ventures & <span className="italic text-gold">Platforms</span>
-        </h2>
+        <SectionTitle
+          overline="Our Portfolio"
+          title={
+            <>
+              Ventures & <span className="italic fg-text-gradient-gold">Platforms</span>
+            </>
+          }
+        />
 
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {ventures.map((v) => (
@@ -309,8 +323,15 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-7xl px-6 pb-24">
-        <div className="fg-card rounded-3xl p-10 md:grid-cols-2 md:p-16">
-          <div className="fg-card-inner grid gap-12 md:grid-cols-2">
+        <div className="fg-card rounded-3xl p-10 md:p-16">
+          <div className="fg-card-inner grid gap-12 md:grid-cols-[auto_1fr_1fr] md:items-start">
+          <div className="mx-auto md:mx-0">
+            <img
+              src={founderPhoto}
+              alt="Mr. Ramesh Babu Pasupuleti — Founder"
+              className="h-28 w-28 rounded-2xl border border-gold/25 object-cover object-top shadow-[0_8px_32px_-8px_rgba(245,158,11,0.25)] md:h-32 md:w-32"
+            />
+          </div>
           <div>
             <div className="flex flex-wrap gap-3 text-[0.65rem] tracking-[0.2em] text-muted-foreground uppercase">
               <span className="rounded-full border border-border px-4 py-1.5">Est. 14 Jan 2020</span>
@@ -319,8 +340,8 @@ function Index() {
               </span>
             </div>
             <p className="section-label mt-8">Who We Are</p>
-            <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">
-              Where Journalism <span className="italic text-gold">Meets Innovation</span>
+            <h2 className="mt-4 text-4xl leading-tight md:text-5xl">
+              Where Journalism <span className="italic fg-text-gradient-gold">Meets Innovation</span>
             </h2>
           </div>
           <div className="space-y-5 text-sm leading-relaxed text-muted-foreground">
@@ -348,7 +369,10 @@ function Index() {
       <section className="mx-auto max-w-7xl px-6 pb-28">
         <div className="fg-card fg-card-featured rounded-3xl p-10 text-center md:p-16">
           <div className="fg-card-inner">
-          <h2 className="font-serif text-4xl md:text-5xl">Partner With FG Media Group</h2>
+          <div className="flex flex-col items-center gap-4">
+            <h2 className="text-4xl md:text-5xl">Partner With</h2>
+            <FgLogo size="md" showTagline align="center" />
+          </div>
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             Advertise across our print, digital, and virtual commerce network — reaching engaged
             readers and users across India and the globe.

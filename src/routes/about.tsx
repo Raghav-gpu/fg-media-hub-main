@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Eye, Heart, Target } from "lucide-react";
-import { PageHeader, PageSection } from "@/components/site/PageLayout";
+import { PageSection, SitePageHero } from "@/components/site/PageLayout";
+import { FgLogo } from "@/components/brand/FgLogo";
 import founderPhoto from "@/assets/ramesh.png";
 
 export const Route = createFileRoute("/about")({
@@ -69,17 +70,12 @@ const timeline = [
 function About() {
   return (
     <div className="animate-fade-in">
-      <PageSection className="pt-10">
-        <PageHeader
-          overline="Our Story"
-          title={
-            <>
-              About <span className="italic text-gold">FG Media Group</span>
-            </>
-          }
-          subtitle="Recognising Excellence. Creating Legends. Inspiring India."
-        />
-      </PageSection>
+      <SitePageHero
+        overline="Our Story"
+        leading={<FgLogo size="lg" showTagline align="center" className="mb-2" />}
+        title="About Us"
+        subtitle="Recognising Excellence. Creating Legends. Inspiring India."
+      />
 
       <section className="mx-auto grid max-w-7xl gap-14 px-6 pb-24 lg:grid-cols-2">
         <div className="relative overflow-hidden rounded-3xl border border-border fg-card">
@@ -102,8 +98,8 @@ function About() {
 
         <div>
           <p className="section-label">The Founder</p>
-          <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">
-            A Vision at the <span className="block italic text-gold">Intersection of Two Worlds</span>
+          <h2 className="mt-4 text-4xl leading-tight md:text-5xl">
+            A Vision at the <span className="block italic fg-text-gradient-gold">Intersection of Two Worlds</span>
           </h2>
           <div className="mt-8 space-y-5 text-sm leading-relaxed text-muted-foreground">
             <p>
@@ -134,9 +130,31 @@ function About() {
         </div>
       </section>
 
+      <PageSection border className="bg-surface/30">
+        <div className="grid gap-12 lg:grid-cols-2">
+          <div className="fg-vision-block">
+            <h2 className="text-2xl md:text-3xl">Our Vision</h2>
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-lg">
+              To create a globally recognized ecosystem of positivity, competitiveness, and excellence
+              that inspires future generations. We are committed to identifying India&apos;s finest
+              achievers, celebrating their accomplishments, and inspiring a new generation of visionary
+              leaders who will represent India with distinction on the global stage.
+            </p>
+          </div>
+          <div className="fg-mission-block">
+            <h2 className="text-2xl md:text-3xl">Our Mission</h2>
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-lg">
+              To provoke and encourage the best in society by recognizing extraordinary individuals
+              who drive human progress across Science, Technology, Agriculture, Innovations, Arts,
+              Sports, and Social Work.
+            </p>
+          </div>
+        </div>
+      </PageSection>
+
       <PageSection border className="bg-surface/40">
-        <h2 className="text-center font-serif text-4xl md:text-5xl">
-          What We <span className="italic text-gold">Stand For</span>
+        <h2 className="text-center text-4xl md:text-5xl">
+          What We <span className="italic fg-text-gradient-gold">Stand For</span>
         </h2>
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {pillars.map((p) => (
@@ -145,7 +163,7 @@ function About() {
               <span className="fg-icon-badge h-12 w-12 rounded-xl">
                 <p.icon className={`h-5 w-5 ${p.color}`} />
               </span>
-              <h3 className="mt-6 font-serif text-2xl">{p.title}</h3>
+              <h3 className="mt-6 text-2xl">{p.title}</h3>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{p.text}</p>
               </div>
             </div>
@@ -155,7 +173,7 @@ function About() {
 
       <PageSection>
         <p className="section-label">Our Journey</p>
-        <h2 className="mt-4 font-serif text-4xl md:text-5xl">Building Something Lasting</h2>
+        <h2 className="mt-4 text-4xl md:text-5xl">Building Something Lasting</h2>
 
         <ol className="mt-14 space-y-10 border-l border-border pl-8">
           {timeline.map((t) => (
@@ -167,7 +185,7 @@ function About() {
                 <span className="text-[0.65rem] tracking-[0.2em] text-gold uppercase">{t.tag}</span>
                 <span className="text-xs text-muted-foreground">{t.date}</span>
               </div>
-              <h3 className="mt-2 font-serif text-2xl">{t.title}</h3>
+              <h3 className="mt-2 text-2xl">{t.title}</h3>
               <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
                 {t.text}
               </p>
@@ -179,7 +197,7 @@ function About() {
       <PageSection className="pb-28">
         <div className="fg-card rounded-3xl p-10 text-center md:p-16">
           <div className="fg-card-inner">
-          <h2 className="font-serif text-4xl md:text-5xl">Trusted Across India & the Globe</h2>
+          <h2 className="text-4xl md:text-5xl">Trusted Across India & the Globe</h2>
           <p className="mx-auto mt-5 max-w-3xl text-sm leading-relaxed text-muted-foreground">
             From English professionals to Telugu and Kannada communities — FG Media Group serves
             diverse audiences with honesty, depth, and cultural respect, while pioneering Virtual

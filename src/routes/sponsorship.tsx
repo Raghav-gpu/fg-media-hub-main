@@ -13,6 +13,7 @@ import {
 } from "@/components/awards/form-styles";
 import { FormPanel, FormSectionHeader, FormSuccessState } from "@/components/awards/FormPrimitives";
 import { PageHero } from "@/components/awards/PageHero";
+import { HeroAccent } from "@/components/site/PageLayout";
 import { SectionHeader } from "@/components/awards/SectionHeader";
 import { SponsorshipTierCard } from "@/components/awards/SponsorshipTierCard";
 import { mediaReachHighlights, paymentDetails, sponsorshipTiers, type SponsorshipTierId } from "@/data/awards";
@@ -175,7 +176,7 @@ function Sponsorship() {
         overline="Sponsorship Proposal"
         title={
           <>
-            Align with <span className="italic text-gold">Global Excellence</span>
+            Align with <HeroAccent>Global Excellence</HeroAccent>
           </>
         }
         subtitle="Partner with the HIT ViERA National Awards 2026 and the official global launch of InViGIL — India's most prestigious national recognition platform."

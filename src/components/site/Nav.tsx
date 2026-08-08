@@ -19,13 +19,13 @@ export function Nav() {
   return (
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-gold/20 bg-background/90 shadow-[0_4px_30px_rgba(0,0,0,0.35)] backdrop-blur-md">
       <div className="mx-auto w-full max-w-[100%] px-3 sm:px-4 lg:px-5">
-        <div className="grid h-20 grid-cols-[auto_1fr_auto] items-center gap-2 lg:gap-3">
+        <div className="grid min-h-20 grid-cols-[auto_1fr_auto] items-center gap-2 py-2 lg:gap-3">
           <Link
             to="/"
             className="flex shrink-0 items-center"
             onClick={() => setOpen(false)}
           >
-            <FgLogo size="lg" showText={false} />
+            <FgLogo size="lg" showTagline />
           </Link>
 
           <div className="hidden min-w-0 justify-center lg:flex">

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { PublicationLogo } from "@/components/brand/PublicationLogo";
+import { PageSection, HeroAccent, SitePageHero } from "@/components/site/PageLayout";
 import { publicationProfiles } from "@/data/publications";
 
 export const Route = createFileRoute("/publications")({
@@ -24,19 +25,19 @@ export const Route = createFileRoute("/publications")({
 
 function Publications() {
   return (
-    <>
-      <section className="mx-auto max-w-7xl px-6 py-24">
-        <p className="section-label">Media Portfolio</p>
-        <h1 className="mt-4 font-serif text-5xl leading-[1.05] md:text-7xl">
-          Our <span className="italic text-gold">Publications</span>
-        </h1>
-        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          Three highly respected news weeklies serving readers across India in English, Telugu, and
-          Kannada — combined print run of 20 lakh+ copies.
-        </p>
-      </section>
+    <div className="animate-fade-in">
+      <SitePageHero
+        overline="Media Portfolio"
+        title={
+          <>
+            Our <HeroAccent>Publications</HeroAccent>
+          </>
+        }
+        subtitle="Three highly respected news weeklies serving readers across India in English, Telugu, and Kannada — combined print run of 20 lakh+ copies."
+      />
 
-      <section className="mx-auto max-w-7xl space-y-8 px-6 pb-24">
+      <PageSection className="pt-0">
+        <div className="space-y-8">
         {publicationProfiles.map((p) => (
           <article
             key={p.title}
@@ -57,8 +58,8 @@ function Publications() {
                   {p.kicker}
                 </span>
               </div>
-              <h2 className="mt-5 font-serif text-4xl md:text-5xl">{p.title}</h2>
-              <p className="mt-2 font-serif text-lg italic text-muted-foreground">{p.native}</p>
+              <h2 className="mt-5 text-4xl md:text-5xl">{p.title}</h2>
+              <p className="mt-2 text-lg italic text-muted-foreground">{p.native}</p>
               <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                 {p.text}
               </p>
@@ -77,7 +78,7 @@ function Publications() {
 
             <div className="grid border-border lg:border-l">
               <div className="border-b border-border p-10 text-center">
-                <p className="font-serif text-3xl text-gold">{p.print}</p>
+                <p className="text-3xl text-gold">{p.print}</p>
                 <p className="mt-2 text-[0.65rem] tracking-[0.2em] text-muted-foreground uppercase">
                   Print Run
                 </p>
@@ -91,11 +92,13 @@ function Publications() {
             </div>
           </article>
         ))}
-      </section>
+        </div>
+      </PageSection>
 
-      <section className="mx-auto max-w-7xl px-6 pb-28">
-        <div className="rounded-3xl border border-gold/25 bg-gold/[0.06] p-10 text-center md:p-16">
-          <h2 className="font-serif text-4xl md:text-5xl">Advertise Across Our Network</h2>
+      <PageSection className="pt-0 pb-28">
+        <div className="fg-card fg-card-featured rounded-3xl p-10 text-center md:p-16">
+          <div className="fg-card-inner">
+          <h2 className="text-4xl md:text-5xl">Advertise Across Our Network</h2>
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             Reach 20 lakh+ readers across India simultaneously in English, Telugu, and Kannada.
             Print from Hyderabad, Mumbai, Chennai, Bengaluru, Kolkata, and New Delhi.
@@ -116,8 +119,9 @@ function Publications() {
               Visit fgco.in <ExternalLink className="h-4 w-4" />
             </a>
           </div>
+          </div>
         </div>
-      </section>
-    </>
+      </PageSection>
+    </div>
   );
 }

@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Activity, Cpu, Globe, Shield } from "lucide-react";
+import { Activity, Globe, Shield } from "lucide-react";
 import { InvigilSection } from "@/components/awards/InvigilSection";
 import { INVIGIL_INTRO } from "@/data/awards";
-import { PageHeader, PageSection } from "@/components/site/PageLayout";
+import { PageSection, HeroAccent, SitePageHero } from "@/components/site/PageLayout";
 
 export const Route = createFileRoute("/technology")({
   head: () => ({
@@ -21,26 +21,23 @@ export const Route = createFileRoute("/technology")({
 function Technology() {
   return (
     <div className="animate-fade-in">
-      <PageSection className="pt-10">
-        <PageHeader
-          icon={Cpu}
-          iconClass="text-viera"
-          overline="InViGIL Application"
-          title={
-            <>
-              Intelligence Beyond <span className="italic text-gold">Vision</span>
-            </>
-          }
-          subtitle="Powered by ViERA (Virtual Intelligence Enabled Real Actor). The World's First Virtual Commerce Platform."
+      <SitePageHero
+        tone="viera"
+        overline="InViGIL Application"
+        title={
+          <>
+            Intelligence Beyond <HeroAccent>Vision</HeroAccent>
+          </>
+        }
+        subtitle="Powered by ViERA (Virtual Intelligence Enabled Real Actor). The World's First Virtual Commerce Platform."
+      >
+        <Link
+          to="/viera"
+          className="inline-flex items-center rounded-xl border border-viera/40 bg-viera/10 px-6 py-3 text-sm font-semibold text-viera transition-colors hover:bg-viera/20"
         >
-          <Link
-            to="/viera"
-            className="inline-flex items-center rounded-xl border border-viera/40 bg-viera/10 px-6 py-3 text-sm font-semibold text-viera transition-colors hover:bg-viera/20"
-          >
-            Explore ViERA Engine →
-          </Link>
-        </PageHeader>
-      </PageSection>
+          Explore ViERA Engine →
+        </Link>
+      </SitePageHero>
 
       <PageSection className="pt-0 pb-24">
         <InvigilSection />
@@ -51,7 +48,7 @@ function Technology() {
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-viera/30 bg-viera/10 px-4 py-2 text-sm font-bold text-viera">
                 <Shield size={16} /> SECURITY & INNOVATION
               </div>
-              <h2 className="mb-8 font-serif text-3xl">
+              <h2 className="mb-8 text-3xl">
                 Innovations for Progress of the Society (IPS)
               </h2>
 

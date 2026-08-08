@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Briefcase, Car, ChevronRight, Image as ImageIcon, Search } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { ContentCard, PageHeader, PageSection, cardLinkClass } from "@/components/site/PageLayout";
+import { ContentCard, HeroAccent, PageSection, SitePageHero, cardLinkClass } from "@/components/site/PageLayout";
 
 export const Route = createFileRoute("/operations")({
   head: () => ({
@@ -44,13 +44,15 @@ const wings: { icon: LucideIcon; title: string; desc: string; to?: "/automobiles
 function Operations() {
   return (
     <div className="animate-fade-in">
-      <PageSection className="pt-10">
-        <PageHeader
-          overline="Operations"
-          title="Specialized Operations"
-          subtitle="Expanding the boundaries of industry through technology and innovation."
-        />
-      </PageSection>
+      <SitePageHero
+        overline="Operations"
+        title={
+          <>
+            Specialized <HeroAccent>Operations</HeroAccent>
+          </>
+        }
+        subtitle="Expanding the boundaries of industry through technology and innovation."
+      />
 
       <PageSection className="pt-0">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -62,7 +64,7 @@ function Operations() {
                   <wing.icon size={32} />
                 </div>
                 <div className="flex-1">
-                  <h3 className="mb-3 text-2xl font-serif">{wing.title}</h3>
+                  <h3 className="mb-3 text-2xl">{wing.title}</h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">{wing.desc}</p>
                   {wing.to && (
                     <span className="mt-4 inline-flex items-center text-sm font-medium text-gold">
@@ -82,7 +84,7 @@ function Operations() {
                   <wing.icon size={32} />
                 </div>
                 <div className="flex-1">
-                  <h3 className="mb-3 text-2xl font-serif">{wing.title}</h3>
+                  <h3 className="mb-3 text-2xl">{wing.title}</h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">{wing.desc}</p>
                 </div>
               </ContentCard>

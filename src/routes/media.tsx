@@ -10,7 +10,7 @@ import {
   Radio,
 } from "lucide-react";
 import { PublicationLogo } from "@/components/brand/PublicationLogo";
-import { ContentCard, PageHeader, PageSection } from "@/components/site/PageLayout";
+import { ContentCard, HeroAccent, PageSection, SitePageHero } from "@/components/site/PageLayout";
 import {
   editorialPillars,
   digitalExtensions,
@@ -38,24 +38,21 @@ export const Route = createFileRoute("/media")({
 function Media() {
   return (
     <div className="animate-fade-in">
-      <PageSection className="bg-surface/40 pt-10">
-        <PageHeader
-          icon={Newspaper}
-          overline="Media Wing"
-          title={
-            <>
-              FG Media <span className="italic text-gold">Publications</span>
-            </>
-          }
-          subtitle="Empowering communities through quality journalism. A global premium initiative of FG Media Group — trusted multilingual news weeklies and digital media reaching 20 lakh+ readers across India."
-        />
-      </PageSection>
+      <SitePageHero
+        overline="Media Wing"
+        title={
+          <>
+            FG Media <HeroAccent>Publications</HeroAccent>
+          </>
+        }
+        subtitle="Empowering communities through quality journalism. A global premium initiative of FG Media Group — trusted multilingual news weeklies and digital media reaching 20 lakh+ readers across India."
+      />
 
       <PageSection className="pt-0" border>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
           {mediaStats.map((stat) => (
             <ContentCard key={stat.label} variant="stat" className="text-center">
-              <p className="font-serif text-3xl text-gold md:text-4xl">{stat.value}</p>
+              <p className="text-3xl text-gold md:text-4xl">{stat.value}</p>
               <p className="mt-2 text-[0.65rem] tracking-[0.2em] text-muted-foreground uppercase">
                 {stat.label}
               </p>
@@ -68,7 +65,7 @@ function Media() {
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="section-label">Our Media Mission</p>
-            <h2 className="mt-4 font-serif text-3xl md:text-4xl">
+            <h2 className="mt-4 text-3xl md:text-4xl">
               Journalism that <span className="italic text-gold">uplifts & connects</span>
             </h2>
             <p className="mt-6 text-sm leading-relaxed text-muted-foreground md:text-base">
@@ -110,7 +107,7 @@ function Media() {
 
       <PageSection border className="bg-surface/30">
         <p className="section-label text-center">Publication Portfolio</p>
-        <h2 className="mt-4 text-center font-serif text-3xl md:text-4xl">
+        <h2 className="mt-4 text-center text-3xl md:text-4xl">
           Three National Weeklies · <span className="italic text-gold">One Trusted Network</span>
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
@@ -146,7 +143,7 @@ function Media() {
                   </div>
                   <div className="mt-6 grid grid-cols-2 gap-3 border-t border-border/50 pt-4 text-center">
                     <div>
-                      <p className="font-serif text-xl text-gold">{pub.print}</p>
+                      <p className="text-xl text-gold">{pub.print}</p>
                       <p className="text-[0.6rem] tracking-widest text-muted-foreground uppercase">
                         Print Run
                       </p>
@@ -167,7 +164,7 @@ function Media() {
 
       <PageSection className="pt-0">
         <p className="section-label">In Depth</p>
-        <h2 className="mt-4 font-serif text-3xl md:text-4xl">
+        <h2 className="mt-4 text-3xl md:text-4xl">
           Publication <span className="italic text-gold">Profiles</span>
         </h2>
 
@@ -192,8 +189,8 @@ function Media() {
                     {p.kicker}
                   </span>
                 </div>
-                <h3 className="mt-5 font-serif text-3xl md:text-4xl">{p.title}</h3>
-                <p className="mt-2 font-serif text-lg italic text-muted-foreground">{p.native}</p>
+                <h3 className="mt-5 text-3xl md:text-4xl">{p.title}</h3>
+                <p className="mt-2 text-lg italic text-muted-foreground">{p.native}</p>
                 <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                   {p.text}
                 </p>
@@ -212,7 +209,7 @@ function Media() {
 
               <div className="grid border-border lg:border-l">
                 <div className="border-b border-border p-8 text-center md:p-10">
-                  <p className="font-serif text-3xl text-gold">{p.print}</p>
+                  <p className="text-3xl text-gold">{p.print}</p>
                   <p className="mt-2 text-[0.65rem] tracking-[0.2em] text-muted-foreground uppercase">
                     Print Run
                   </p>
@@ -235,7 +232,7 @@ function Media() {
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-sm font-bold text-gold">
               <MapPin size={16} /> Print Network
             </div>
-            <h2 className="font-serif text-3xl md:text-4xl">
+            <h2 className="text-3xl md:text-4xl">
               National distribution from <span className="italic text-gold">six hubs</span>
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground md:text-base">
@@ -257,7 +254,7 @@ function Media() {
 
           <ContentCard variant="featured" hover={false} className="p-8 md:p-10">
             <Globe className="mb-4 h-10 w-10 text-gold" />
-            <h3 className="font-serif text-2xl">Pan-India Reach</h3>
+            <h3 className="text-2xl">Pan-India Reach</h3>
             <ul className="mt-6 space-y-4 text-sm text-muted-foreground">
               <li className="flex gap-3">
                 <span className="text-gold">—</span>
@@ -287,7 +284,7 @@ function Media() {
 
       <PageSection>
         <p className="section-label text-center">Beyond Print</p>
-        <h2 className="mt-4 text-center font-serif text-3xl md:text-4xl">
+        <h2 className="mt-4 text-center text-3xl md:text-4xl">
           Digital <span className="italic text-gold">Media Extensions</span>
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
@@ -347,7 +344,7 @@ function Media() {
       <PageSection className="pt-0 pb-28">
         <div className="fg-card rounded-3xl p-10 text-center md:p-16">
           <div className="fg-card-inner">
-            <h2 className="font-serif text-4xl md:text-5xl">
+            <h2 className="text-4xl md:text-5xl">
               Advertise Across Our <span className="italic text-gold">Network</span>
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Globe, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { Globe, Mail, MessageCircle, Phone, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { FgLogo } from "@/components/brand/FgLogo";
@@ -12,6 +12,9 @@ import {
   textareaClass,
 } from "@/components/awards/form-styles";
 import { FormPanel } from "@/components/awards/FormPrimitives";
+import { GoogleMapEmbed } from "@/components/site/GoogleMapEmbed";
+import { HeroAccent, SitePageHero } from "@/components/site/PageLayout";
+import { FG_CONTACT, inquiryTypes } from "@/data/contact";
 import { Toaster } from "@/components/ui/sonner";
 import { emailField, nameField, requiredTextField, validateField } from "@/lib/form-validation";
 
@@ -22,12 +25,12 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Get in touch with FG Media Group in Bengaluru for advertising, partnerships, ViERA, InViGIL or press inquiries.",
+          "Contact FG Media Group in Bengaluru — pro@fgco.in, hitawards@fgco.in, WhatsApp +91 73820 98888.",
       },
       { property: "og:title", content: "Contact FG Media Group" },
       {
         property: "og:description",
-        content: "Email info@fgco.in or call +91 73820 98888 — Bengaluru, Karnataka.",
+        content: "Email pro@fgco.in or WhatsApp +91 73820 98888 — Bengaluru, Karnataka.",
       },
     ],
   }),
@@ -35,22 +38,36 @@ export const Route = createFileRoute("/contact")({
 });
 
 const details = [
-  { icon: Globe, label: "Website", value: "www.fgco.in" },
-  { icon: Mail, label: "Email", value: "info@fgco.in" },
-  { icon: Mail, label: "CEO Email", value: "ceo@fgco.in" },
-  { icon: Phone, label: "Mobile", value: "+91 73820 98888" },
-  { icon: MessageCircle, label: "WhatsApp", value: "+91 89850 98888" },
-  { icon: MapPin, label: "Office", value: "#107, 2nd Main, MLA Layout, RT Nagar, Bengaluru 560032" },
-];
-
-const inquiryTypes = [
-  "General Inquiry",
-  "Advertising & Partnerships",
-  "ViERA Platform",
-  "Publications",
-  "InViGIL Technology",
-  "Press & Media",
-  "Other",
+  {
+    icon: Globe,
+    label: "Website",
+    value: FG_CONTACT.websiteLabel,
+    href: FG_CONTACT.website,
+  },
+  {
+    icon: Mail,
+    label: "Email",
+    value: FG_CONTACT.email,
+    href: `mailto:${FG_CONTACT.email}`,
+  },
+  {
+    icon: Mail,
+    label: "HIT ViERA Awards Contact",
+    value: FG_CONTACT.awardsEmail,
+    href: `mailto:${FG_CONTACT.awardsEmail}`,
+  },
+  {
+    icon: Phone,
+    label: "Mobile",
+    value: FG_CONTACT.phone,
+    href: `tel:${FG_CONTACT.phone.replace(/\s/g, "")}`,
+  },
+  {
+    icon: MessageCircle,
+    label: "WhatsApp",
+    value: FG_CONTACT.whatsappDisplay,
+    href: FG_CONTACT.whatsappLink,
+  },
 ];
 
 function Contact() {
@@ -90,51 +107,68 @@ function Contact() {
   return (
     <>
       <Toaster />
-      <section className="mx-auto max-w-7xl px-6 py-24">
-        <p className="section-label">Get In Touch</p>
-        <h1 className="mt-4 text-5xl font-bold leading-[1.05] md:text-7xl">
-          Contact <span className="text-amber-500">Us</span>
-        </h1>
-      </section>
+      <SitePageHero
+        overline="Get In Touch"
+        title={
+          <>
+            Contact <HeroAccent>Us</HeroAccent>
+          </>
+        }
+        subtitle="InViGIL, ViERA, Media Wing, Automobiles, AP MEDIA Foundation, Videos, and HIT ViERA Awards — reach the right team in Bengaluru."
+        size="compact"
+      />
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-6 pb-28 lg:grid-cols-[1fr_1.2fr]">
-        <div>
-          <h2 className="text-3xl font-bold">Let&apos;s Connect</h2>
-          <p className="mt-5 text-sm leading-relaxed text-gray-400">
-            Whether you&apos;re interested in advertising, partnerships, ViERA, InViGIL, or have a
-            press inquiry — we&apos;d love to hear from you.
-          </p>
+      <section className="mx-auto grid max-w-7xl gap-12 px-6 pb-28 lg:grid-cols-[1fr_1.15fr]">
+        <div className="space-y-8">
+          <div>
+            <h2 className="text-3xl">Let&apos;s Connect</h2>
+            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+              Reach us for InViGIL, ViERA, publications, automobile wing, foundation initiatives,
+              video content, awards, and partnerships.
+            </p>
+          </div>
 
-          <ul className="mt-10 space-y-4">
+          <ul className="space-y-4">
             {details.map((d) => (
-              <li
-                key={d.label}
-                className="flex items-start gap-4 rounded-lg border border-gray-800 bg-[#111a33] p-5"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-[#0f172a]">
-                  <d.icon className="h-4 w-4 text-amber-500" />
-                </span>
-                <div>
-                  <p className="text-sm font-medium text-gray-400">{d.label}</p>
-                  <p className="mt-1 text-sm text-foreground">{d.value}</p>
+              <li key={d.label} className="fg-card rounded-xl p-5">
+                <div className="fg-card-inner flex items-start gap-4">
+                  <span className="fg-icon-badge h-10 w-10 shrink-0 rounded-lg">
+                    <d.icon className="h-4 w-4 text-gold" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">{d.label}</p>
+                    {d.href ? (
+                      <a
+                        href={d.href}
+                        target={d.href.startsWith("http") ? "_blank" : undefined}
+                        rel={d.href.startsWith("http") ? "noreferrer" : undefined}
+                        className="mt-1 block text-sm text-foreground transition-colors hover:text-gold"
+                      >
+                        {d.value}
+                      </a>
+                    ) : (
+                      <p className="mt-1 text-sm text-foreground">{d.value}</p>
+                    )}
+                  </div>
                 </div>
               </li>
             ))}
           </ul>
 
-          <div className="mt-8 flex items-start gap-4 rounded-lg border border-amber-500/20 bg-amber-500/5 p-6">
-            <FgLogo size="sm" showText={false} className="shrink-0" />
-            <div>
-              <p className="text-sm font-semibold">FG Media Group</p>
-              <p className="mt-1 text-xs text-gray-400">
-                Advertising across HIT News · Happy India Times · Kurukshetra · InViGIL
+          <div className="fg-card rounded-xl border-gold/20 p-6">
+            <div className="fg-card-inner">
+              <FgLogo size="sm" showTagline />
+              <p className="mt-3 text-xs text-muted-foreground">
+                InViGIL · ViERA · Media Wing · Automobiles · AP MEDIA Foundation · Videos
               </p>
             </div>
           </div>
+
+          <GoogleMapEmbed />
         </div>
 
         <FormPanel className="!p-8 md:!p-12">
-          <h2 className="text-2xl font-bold md:text-3xl">Send a Message</h2>
+          <h2 className="text-2xl md:text-3xl">Send a Message</h2>
 
           <form onSubmit={onSubmit} className="mt-8 space-y-6">
             <div className="grid gap-6 sm:grid-cols-2">

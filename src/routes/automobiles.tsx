@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  Car,
   ChevronRight,
   Cpu,
   MapPin,
@@ -9,7 +8,7 @@ import {
   ShoppingBag,
   Truck,
 } from "lucide-react";
-import { ContentCard, IconBadge, PageHeader, PageSection } from "@/components/site/PageLayout";
+import { ContentCard, HeroAccent, IconBadge, PageSection, SitePageHero } from "@/components/site/PageLayout";
 
 export const Route = createFileRoute("/automobiles")({
   head: () => ({
@@ -61,25 +60,22 @@ const capabilities = [
 function Automobiles() {
   return (
     <div className="animate-fade-in">
-      <PageSection className="pt-10">
-        <PageHeader
-          icon={Car}
-          overline="Special Operations"
-          title={
-            <>
-              Automobile <span className="italic text-gold">Wing</span>
-            </>
-          }
-          subtitle="Next-generation automotive tech integration, fleet tracking, and virtual showrooms via InViGIL — expanding the boundaries of industry through technology and innovation."
-        />
-      </PageSection>
+      <SitePageHero
+        overline="Special Operations"
+        title={
+          <>
+            Automobile <HeroAccent>Wing</HeroAccent>
+          </>
+        }
+        subtitle="Next-generation automotive tech integration, fleet tracking, and virtual showrooms via InViGIL — expanding the boundaries of industry through technology and innovation."
+      />
 
       <PageSection className="pt-0">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((c) => (
             <ContentCard key={c.title}>
               <IconBadge icon={c.icon} size="md" />
-              <h3 className="mt-5 mb-3 font-serif text-xl">{c.title}</h3>
+              <h3 className="mt-5 mb-3 text-xl">{c.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{c.text}</p>
             </ContentCard>
           ))}
@@ -89,7 +85,7 @@ function Automobiles() {
           <div className="fg-card-inner grid items-center gap-10 lg:grid-cols-2">
             <div>
               <p className="section-label">InViGIL Integration</p>
-              <h2 className="mt-3 font-serif text-3xl">
+              <h2 className="mt-3 text-3xl">
                 Drive the Future of <span className="italic text-gold">Automotive Commerce</span>
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">

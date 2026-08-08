@@ -22,7 +22,7 @@ export function ProcessTimeline() {
               )}
               <ContentCard as="article" className="relative flex h-full flex-col">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold font-serif text-sm font-semibold text-primary-foreground shadow-[0_0_12px_rgba(245,158,11,0.35)]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold text-sm font-semibold text-primary-foreground shadow-[0_0_12px_rgba(245,158,11,0.35)]">
                     {item.step}
                   </span>
                   <span className="fg-icon-badge h-10 w-10 rounded-xl">
@@ -48,7 +48,7 @@ export function ProcessTimeline() {
           return (
             <ContentCard key={item.step} as="article" className="flex flex-col">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold font-serif text-sm font-semibold text-primary-foreground">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold text-sm font-semibold text-primary-foreground">
                   {item.step}
                 </span>
                 <Icon className="h-5 w-5 text-gold" />
@@ -67,7 +67,7 @@ export function ProcessTimeline() {
           return (
             <div key={item.step} className="flex gap-4">
               <div className="flex flex-col items-center">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold font-serif text-sm font-semibold text-primary-foreground">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold text-sm font-semibold text-primary-foreground">
                   {item.step}
                 </span>
                 {i < selectionTimeline.length - 1 && (

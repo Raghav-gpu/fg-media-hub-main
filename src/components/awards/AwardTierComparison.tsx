@@ -26,7 +26,7 @@ export function AwardTierComparison({ showCta = true }: { showCta?: boolean }) {
 
               <div className="text-center">
                 <p className="section-label">{tier.shortName}</p>
-                <h3 className="mt-2 font-serif text-xl leading-snug md:text-2xl">{tier.title}</h3>
+                <h3 className="mt-2 text-xl leading-snug md:text-2xl">{tier.title}</h3>
                 <p className="mt-2 text-xs text-muted-foreground">{tier.subtitle}</p>
               </div>
 
@@ -34,7 +34,7 @@ export function AwardTierComparison({ showCta = true }: { showCta?: boolean }) {
                 <p className="text-[0.65rem] tracking-[0.2em] text-muted-foreground uppercase">
                   Cash Award
                 </p>
-                <p className="mt-1 font-serif text-4xl text-gold md:text-5xl">{tier.cashAward}</p>
+                <p className="mt-1 text-4xl text-gold md:text-5xl">{tier.cashAward}</p>
                 {"cashNote" in tier && tier.cashNote && (
                   <p className="mt-1 text-xs text-muted-foreground">{tier.cashNote}</p>
                 )}

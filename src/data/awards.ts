@@ -14,8 +14,8 @@ export const AWARDS_TAGLINE = "Recognising Excellence. Celebrating Vision. Inspi
 export const EVENT_LOCATION = "Bengaluru, Karnataka";
 
 export const NOMINATION_CONTACT = {
-  emails: ["cpro@fgco.in", "hitawards@fgco.in"],
-  whatsapp: "+91 7382098888",
+  emails: ["pro@fgco.in", "hitawards@fgco.in"],
+  whatsapp: "+91 73820 98888",
   whatsappLink: "https://wa.me/917382098888",
 };
 

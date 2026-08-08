@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AwardTierComparison } from "@/components/awards/AwardTierComparison";
+import { SignatureSpotlight } from "@/components/awards/SignatureSpotlight";
 import { CtaRow } from "@/components/awards/CtaRow";
 import { ExcellenceMarquee } from "@/components/awards/ExcellenceMarquee";
 import { InfluencerBlock } from "@/components/awards/InfluencerBlock";
@@ -7,6 +8,7 @@ import { PageHero } from "@/components/awards/PageHero";
 import { ProcessTimeline } from "@/components/awards/ProcessTimeline";
 import { SectionHeader } from "@/components/awards/SectionHeader";
 import { AWARDS_TAGLINE, evaluationCriteria, excellenceAwards } from "@/data/awards";
+import { HeroAccent } from "@/components/site/PageLayout";
 import { CheckCircle } from "lucide-react";
 
 export const Route = createFileRoute("/awards")({
@@ -34,7 +36,7 @@ function Awards() {
         overline="HIT ViERA National Awards 2026"
         title={
           <>
-            Recognising Excellence. <span className="italic text-gold">Celebrating Vision.</span>
+            Recognising Excellence. <HeroAccent>Celebrating Vision.</HeroAccent>
           </>
         }
         subtitle="HIT ViERA National Awards 2026 & InViGIL Global Launch Event — Bengaluru, Karnataka."
@@ -46,6 +48,8 @@ function Awards() {
           className="justify-center"
         />
       </PageHero>
+
+      <SignatureSpotlight />
 
       <section className="border-y border-border bg-surface/50 py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
@@ -112,7 +116,7 @@ function Awards() {
 
           <div className="fg-card mt-14 rounded-3xl p-8 md:p-10">
             <div className="fg-card-inner">
-            <h3 className="font-serif text-2xl text-foreground md:text-3xl">
+            <h3 className="text-2xl text-foreground md:text-3xl">
               What the Assessment Includes
             </h3>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
@@ -135,7 +139,7 @@ function Awards() {
           <div className="fg-card fg-card-featured mt-10 rounded-3xl p-8 md:p-10">
             <div className="fg-card-inner">
             <p className="section-label">Grand Awards Ceremony</p>
-            <h3 className="mt-3 font-serif text-2xl md:text-3xl">
+            <h3 className="mt-3 text-2xl md:text-3xl">
               Hosted in <span className="italic text-gold">Bengaluru, Karnataka</span>
             </h3>
             <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground md:text-base">
@@ -152,7 +156,7 @@ function Awards() {
       <section className="mx-auto max-w-7xl px-6 pb-28 pt-20">
         <div className="fg-card fg-card-featured rounded-3xl p-10 text-center md:p-14">
           <div className="fg-card-inner">
-          <h2 className="font-serif text-3xl md:text-4xl">Nominate. Inspire. Lead.</h2>
+          <h2 className="text-3xl md:text-4xl">Nominate. Inspire. Lead.</h2>
           <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground">
             Join an inspiring community of exceptional leaders, innovators and changemakers who are
             shaping the future of India. Be Recognised.
