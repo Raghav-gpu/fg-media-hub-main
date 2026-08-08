@@ -13,6 +13,7 @@ import {
 } from "@/components/awards/form-styles";
 import { FormPanel, FormSectionHeader, FormSuccessState } from "@/components/awards/FormPrimitives";
 import { PageHero } from "@/components/awards/PageHero";
+import { siteButtonClass } from "@/lib/site-buttons";
 import { HeroAccent } from "@/components/site/PageLayout";
 import { SectionHeader } from "@/components/awards/SectionHeader";
 import { SponsorshipTierCard } from "@/components/awards/SponsorshipTierCard";
@@ -444,7 +445,9 @@ function Sponsorship() {
                       </span>
                     </p>
                   </div>
-                  <div className="flex shrink-0 items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 px-6 py-4 text-sm font-bold text-white transition-transform group-hover:scale-[1.02]">
+                  <div
+                    className={`flex shrink-0 items-center justify-center gap-3 ${siteButtonClass("gold", "md")}`}
+                  >
                     <CreditCard className="h-5 w-5" />
                     {checkoutLoading ? "Opening Razorpay..." : "Pay via Razorpay"}
                   </div>

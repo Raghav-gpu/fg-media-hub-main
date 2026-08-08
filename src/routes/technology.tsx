@@ -1,6 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Activity, Globe, Shield } from "lucide-react";
 import { InvigilSection } from "@/components/awards/InvigilSection";
+import { SiteLinkButton } from "@/components/site/SiteButton";
 import { INVIGIL_INTRO } from "@/data/awards";
 import { PageSection, HeroAccent, SitePageHero } from "@/components/site/PageLayout";
 
@@ -31,12 +32,9 @@ function Technology() {
         }
         subtitle="Powered by ViERA (Virtual Intelligence Enabled Real Actor). The World's First Virtual Commerce Platform."
       >
-        <Link
-          to="/viera"
-          className="inline-flex items-center rounded-xl border border-viera/40 bg-viera/10 px-6 py-3 text-sm font-semibold text-viera transition-colors hover:bg-viera/20"
-        >
+        <SiteLinkButton to="/viera" variant="vieraOutline" size="md">
           Explore ViERA Engine →
-        </Link>
+        </SiteLinkButton>
       </SitePageHero>
 
       <PageSection className="pt-0 pb-24">

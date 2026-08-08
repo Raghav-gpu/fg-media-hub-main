@@ -1,16 +1,37 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
   Activity,
   ArrowRight,
   Brain,
   ExternalLink,
-  Globe,
+  Eye,
+  Lightbulb,
   Shield,
-  ShoppingBag,
-  Star,
+  Sparkles,
   Zap,
 } from "lucide-react";
-import { ContentCard, IconBadge, PageSection, SectionTitle, SitePageHero } from "@/components/site/PageLayout";
+import { DigitalAvatarSection } from "@/components/viera/DigitalAvatarSection";
+import { SiteAnchorButton, SiteLinkButton } from "@/components/site/SiteButton";
+import {
+  CompareTable,
+  FeatureList,
+  HeroAccent,
+  PageSection,
+  ProseBlock,
+  PullQuote,
+  SectionTitle,
+  SitePageHero,
+  SplitColumns,
+  StepFlow,
+  TagCloud,
+} from "@/components/site/PageLayout";
+import {
+  invigilVieraStack,
+  VIERA_HERO,
+  vieraComparisonRows,
+  vieraDifferentiators,
+  vieraPrinciples,
+} from "@/data/viera-content";
 
 export const Route = createFileRoute("/viera")({
   head: () => ({
@@ -19,59 +40,14 @@ export const Route = createFileRoute("/viera")({
       {
         name: "description",
         content:
-          "ViERA powers InViGIL — 10,000+ features, 195+ countries, ISO 27001 certified virtual intelligence.",
+          "ViERA creates your intelligent digital replica — personalized Virtual Intelligence that protects, empowers, and guides you across InViGIL and the digital world.",
       },
     ],
   }),
   component: Viera,
 });
 
-const caps = [
-  {
-    icon: Brain,
-    color: "text-viera",
-    title: "Virtual Intelligence Technology",
-    text: "ViERA transcends conventional AI — processing intent, context, and commerce in unified virtual environments.",
-  },
-  {
-    icon: ShoppingBag,
-    color: "text-gold",
-    title: "Powers InViGIL Commerce",
-    text: "The intelligence engine behind the world's first Virtual Commerce Platform — connecting buyers and sellers directly.",
-  },
-  {
-    icon: Zap,
-    color: "text-ka",
-    title: "10,000+ Features",
-    text: "Combines Zoom, YouTube, WhatsApp, LinkedIn, OLX, and thousands more in a single super platform.",
-  },
-  {
-    icon: Globe,
-    color: "text-viera",
-    title: "195+ Countries",
-    text: "Simultaneous global availability across Android, iOS, and Web for all platforms worldwide.",
-  },
-  {
-    icon: Shield,
-    color: "text-gold",
-    title: "ISO 27001 Certified",
-    text: "100% Secured platform with Cyber Security Council, end-to-end encryption and fraud prevention.",
-  },
-  {
-    icon: Star,
-    color: "text-en",
-    title: "Unveiled by VP of India",
-    text: "Logo and features booklet unveiled by Hon'ble Vice President Shri M Venkaiah Naidu Ji.",
-  },
-];
-
-const rows = [
-  ["Core Engine", "ViERA Virtual Intelligence", "Large Language Models"],
-  ["Commerce Layer", "Native Virtual Commerce via InViGIL", "3rd-party integration needed"],
-  ["Security", "ISO 27001 Certified, Cyber Commandos", "Standard security"],
-  ["Features", "10,000+ in single app", "Single-purpose tools"],
-  ["Target", "Individuals, Businesses, Farmers, Govt", "Text/query users"],
-];
+const principleIcons = [Shield, Zap, Lightbulb];
 
 function Viera() {
   return (
@@ -79,7 +55,7 @@ function Viera() {
       <SitePageHero
         tone="viera"
         leading={
-          <div className="relative mx-auto mb-6 flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border border-viera/30 bg-card shadow-[var(--shadow-elegant)] md:h-36 md:w-36">
+          <div className="relative mx-auto mb-6 flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border border-viera/30 bg-card/50 md:h-36 md:w-36">
             <div className="absolute inset-0 animate-[spin_60s_linear_infinite] bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10" />
             <div className="relative z-10 text-center">
               <Activity className="mx-auto mb-2 h-12 w-12 text-viera" />
@@ -90,133 +66,194 @@ function Viera() {
         badge={
           <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-viera/40 bg-viera/15 px-5 py-2 text-[0.68rem] tracking-[0.22em]">
             <span className="h-1.5 w-1.5 rounded-full bg-viera" />
-            VIRTUAL INTELLIGENCE ENABLED REAL ACTOR
+            {VIERA_HERO.overline}
           </span>
         }
-        title="ViERA"
-        subtitle="Global Talent, Business & Entertainment Capital — built on Virtual Intelligence Technology that goes many times beyond conventional AI."
+        title={
+          <>
+            {VIERA_HERO.title}
+            <br />
+            <HeroAccent>{VIERA_HERO.accent}</HeroAccent>
+          </>
+        }
+        subtitle={VIERA_HERO.subtitle}
       >
-        <Link
-          to="/technology"
-          className="inline-flex items-center gap-2 rounded-xl bg-viera px-7 py-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
-        >
+        <SiteLinkButton to="/technology" variant="viera" size="lg">
           Discover InViGIL <ArrowRight className="h-4 w-4" />
-        </Link>
-        <a
+        </SiteLinkButton>
+        <SiteAnchorButton
           href="https://teaser.live"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-7 py-4 text-sm font-semibold transition-colors hover:border-gold/30"
+          variant="outline"
+          size="lg"
         >
           Visit teaser.live <ExternalLink className="h-4 w-4" />
-        </a>
-        <Link
-          to="/contact"
-          className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-7 py-4 text-sm font-semibold transition-colors hover:border-gold/30"
-        >
+        </SiteAnchorButton>
+        <SiteLinkButton to="/contact" variant="outline" size="lg">
           Request Early Access
-        </Link>
+        </SiteLinkButton>
       </SitePageHero>
 
-      <p className="mx-auto max-w-2xl px-6 pb-8 text-center text-lg italic text-muted-foreground">
-        &ldquo;Everyone should have a goal in life — To reach the goal, you need ViERA&rdquo;
-      </p>
-
-      <PageSection>
-        <SectionTitle
-          overline="Platform Capabilities"
-          title={
-            <>
-              Why <span className="italic text-viera">ViERA</span> is Different
-            </>
-          }
-        />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {caps.map((c) => (
-            <ContentCard key={c.title} variant="viera">
-              <IconBadge icon={c.icon} className={c.color} variant="viera" size="md" />
-              <h3 className="mt-6 text-lg font-semibold">{c.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{c.text}</p>
-            </ContentCard>
-          ))}
-        </div>
-      </PageSection>
-
-      <section className="mx-auto grid max-w-7xl gap-6 px-6 pb-24 lg:grid-cols-2">
-        <div className="fg-card fg-card-viera rounded-3xl p-10">
-          <div className="fg-card-inner">
-          <p className="text-[0.68rem] tracking-[0.22em] text-viera uppercase">IPS Program</p>
-          <h3 className="mt-4 text-3xl">Innovations for Progress of the Society</h3>
-          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-            ViERA Cyber Commandos — preventing fraud, empowering farmers, supporting businesses,
-            and building digital communities across India.
+      <PageSection className="pt-0" border>
+        <ProseBlock>
+          <p className="text-lg font-semibold text-foreground md:text-xl">{VIERA_HERO.tagline}</p>
+          <p className="mt-6 text-sm leading-relaxed text-muted-foreground md:text-base">
+            Imagine having a digital version of yourself that understands how you think, what you
+            know, what you want to achieve, and how you want things to be done. Through Virtual
+            Intelligence, your ViERA can be trained and personalized to reflect your knowledge,
+            expertise, instructions, preferences, values, workflows, and objectives.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            {["Cyber Security", "Farmer Empowerment", "Digital Commerce", "Community Building"].map(
-              (t) => (
-                <span
-                  key={t}
-                  className="rounded-full border border-border bg-background/40 px-4 py-1.5 text-xs text-muted-foreground"
-                >
-                  {t}
+          <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm font-medium text-viera">
+            {["You train it.", "You personalize it.", "You empower it.", "ViERA works for you."].map(
+              (line) => (
+                <span key={line} className="rounded-full border border-viera/30 px-4 py-2">
+                  {line}
                 </span>
               ),
             )}
           </div>
-          </div>
-        </div>
+        </ProseBlock>
+      </PageSection>
 
-        <div className="fg-card rounded-3xl p-10">
-          <div className="fg-card-inner">
-          <p className="section-label">Certifications</p>
-          <h3 className="mt-4 text-3xl">Legally Protected & Government Recognised</h3>
-          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-            Supported by Startup India, Government of India and Karnataka. Multiple Trade Mark
-            registrations. Certificate of Incorporation from Ministry of Corporate Affairs.
+      <PageSection tone="viera-band">
+        <SectionTitle
+          overline="Differentiation"
+          title={
+            <>
+              What Makes <span className="italic text-viera">ViERA</span> Different?
+            </>
+          }
+          description="Traditional digital assistants primarily respond to commands. ViERA is designed to become a persistent digital representation of the user."
+        />
+        <FeatureList
+          items={vieraDifferentiators}
+          icon={Brain}
+          iconClass="text-viera"
+          columns={2}
+        />
+      </PageSection>
+
+      <PageSection>
+        <SectionTitle
+          overline="Digital Avatar"
+          title="Your Digital Avatar in the Digital World"
+          description="Your physical identity belongs to the real world. ViERA represents your intelligent presence in the digital world."
+        />
+        <DigitalAvatarSection />
+      </PageSection>
+
+      <PageSection tone="muted">
+        <PullQuote tone="viera" className="mx-auto max-w-3xl">
+          <Sparkles className="h-7 w-7 text-viera" aria-hidden />
+          <h2 className="mt-5 text-2xl md:text-3xl">ViERA + The World&apos;s Knowledge</h2>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
+            Your ViERA begins with you. Your training creates its personalized foundation. But ViERA
+            combines your personalized intelligence with broader knowledge, advanced technologies,
+            digital tools, and evolving information.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            {["Startup India", "ISO 27001", "Trademark Registered", "100% Secured"].map((t) => (
-              <span
-                key={t}
-                className="rounded-full border border-gold/30 bg-gold/10 px-4 py-1.5 text-xs text-gold"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-          </div>
-        </div>
-      </section>
+          <p className="mt-6 text-lg font-semibold italic fg-text-gradient-gold">
+            Your intelligence, amplified by technology.
+          </p>
+        </PullQuote>
+      </PageSection>
 
-      <PageSection className="pt-0 pb-28">
+      <PageSection>
+        <SectionTitle overline="Core Principles" title="Protect. Empower. Guide." />
+        <div className="grid gap-10 md:grid-cols-3 md:gap-8">
+          {vieraPrinciples.map((p, i) => {
+            const Icon = principleIcons[i];
+            return (
+              <div
+                key={p.title}
+                className={`${i === 0 ? "border-l-4 border-gold/50 pl-6" : "md:border-l md:border-border/50 md:pl-8"}`}
+              >
+                <Icon
+                  className={`h-6 w-6 ${i === 0 ? "text-gold" : "text-viera"}`}
+                  aria-hidden
+                />
+                <h3 className="mt-4 text-2xl">{p.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.text}</p>
+              </div>
+            );
+          })}
+        </div>
+        <p className="mx-auto mt-12 max-w-2xl text-center text-sm text-muted-foreground">
+          ViERA is not intended to replace human judgment. It augments human capability and places
+          advanced intelligence at the user&apos;s service.
+        </p>
+      </PageSection>
+
+      <PageSection tone="viera-band">
+        <SectionTitle
+          overline="InViGIL Platform"
+          title={
+            <>
+              ViERA on <span className="italic text-viera">InViGIL</span>
+            </>
+          }
+          description="ViERA is initially being introduced through the InViGIL platform — intelligent digital security and information experiences."
+        />
+        <TagCloud tags={invigilVieraStack} tone="viera" />
+        <div className="mt-12 text-center">
+          <p className="text-sm font-semibold tracking-wide">InViGIL + ViERA</p>
+          <p className="mt-3 text-muted-foreground">
+            See More · Understand More · Think Smarter · Protect Better
+          </p>
+        </div>
+      </PageSection>
+
+      <PageSection>
+        <SectionTitle
+          overline="New Category"
+          title="A New Category of Technology"
+          description="Moving beyond conventional AI assistants toward personalized Virtual Intelligence."
+        />
+        <SplitColumns>
+          <PullQuote tone="viera">
+            <p className="text-sm text-muted-foreground">Rather than asking:</p>
+            <p className="mt-2 text-xl font-semibold">&ldquo;What can technology do?&rdquo;</p>
+            <p className="mt-8 text-sm text-muted-foreground">ViERA asks:</p>
+            <p className="mt-2 text-xl font-semibold text-viera">
+              &ldquo;What can technology do when it understands you?&rdquo;
+            </p>
+          </PullQuote>
+          <div>
+            <Eye className="h-6 w-6 text-viera" aria-hidden />
+            <h3 className="mt-4 text-2xl">The ViERA Vision</h3>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              Our vision is to build a future where technology is not merely a tool that people
+              operate, but an intelligent digital partner that understands the individual, adapts to
+              the individual, and works alongside the individual.
+            </p>
+            <p className="mt-6 text-sm font-medium text-gold">Intelligence Beyond Vision.</p>
+          </div>
+        </SplitColumns>
+      </PageSection>
+
+      <PageSection className="pb-28">
         <SectionTitle
           title={
             <>
               ViERA vs. <span className="italic text-muted-foreground">Conventional AI</span>
             </>
           }
+          accent={false}
         />
-        <div className="overflow-x-auto fg-card rounded-2xl">
-          <div className="fg-card-inner">
-          <table className="w-full min-w-[640px] text-left text-sm">
-            <thead>
-              <tr className="border-b border-border text-[0.65rem] tracking-[0.2em] text-muted-foreground uppercase">
-                <th className="px-6 py-5 font-medium">Aspect</th>
-                <th className="px-6 py-5 font-medium text-gold">ViERA / InViGIL</th>
-                <th className="px-6 py-5 font-medium">Conventional AI</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(([a, b, c]) => (
-                <tr key={a} className="border-b border-border last:border-0">
-                  <td className="px-6 py-5 text-muted-foreground">{a}</td>
-                  <td className="px-6 py-5 text-foreground">{b}</td>
-                  <td className="px-6 py-5 text-muted-foreground">{c}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          </div>
+        <CompareTable
+          headers={["Aspect", "ViERA", "Conventional AI"]}
+          rows={vieraComparisonRows}
+          highlightCol={1}
+        />
+
+        <div className="mt-16 border-t border-border pt-12 text-center">
+          <p className="section-label">ViERA</p>
+          <p className="mx-auto mt-4 max-w-2xl text-2xl font-bold md:text-3xl">
+            Your Digital Replica. Your Virtual Intelligence. Your Digital Superpower.
+          </p>
+          <SiteLinkButton to="/technology" variant="viera" size="lg" className="mt-8">
+            Explore InViGIL <ArrowRight className="h-4 w-4" />
+          </SiteLinkButton>
         </div>
       </PageSection>
     </div>

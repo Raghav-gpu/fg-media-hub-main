@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
@@ -13,6 +12,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
+import { SiteButton, SiteLinkButton } from "../components/site/SiteButton";
 
 function NotFoundComponent() {
   return (
@@ -24,12 +24,9 @@ function NotFoundComponent() {
           The page you're looking for doesn't exist or has been moved.
         </p>
         <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-          >
+          <SiteLinkButton to="/" variant="gold" size="md" className="rounded-full">
             Go home
-          </Link>
+          </SiteLinkButton>
         </div>
       </div>
     </div>
@@ -53,21 +50,20 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
+          <SiteButton
+            variant="gold"
+            size="md"
+            className="rounded-full"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
           >
             Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground hover:bg-accent"
-          >
+          </SiteButton>
+          <SiteLinkButton to="/" variant="outline" size="md" className="rounded-full">
             Go home
-          </a>
+          </SiteLinkButton>
         </div>
       </div>
     </div>

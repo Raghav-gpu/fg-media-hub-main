@@ -1,6 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { PublicationLogo } from "@/components/brand/PublicationLogo";
+import { SiteAnchorButton, SiteLinkButton } from "@/components/site/SiteButton";
 import { PageSection, HeroAccent, SitePageHero } from "@/components/site/PageLayout";
 import { publicationProfiles } from "@/data/publications";
 
@@ -104,20 +105,18 @@ function Publications() {
             Print from Hyderabad, Mumbai, Chennai, Bengaluru, Kolkata, and New Delhi.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-gold px-7 py-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
-            >
+            <SiteLinkButton to="/contact" variant="gold" size="lg">
               Advertise With Us <ArrowRight className="h-4 w-4" />
-            </Link>
-            <a
+            </SiteLinkButton>
+            <SiteAnchorButton
               href="https://www.fgco.in"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-7 py-4 text-sm font-semibold hover:bg-accent"
+              variant="outline"
+              size="lg"
             >
               Visit fgco.in <ExternalLink className="h-4 w-4" />
-            </a>
+            </SiteAnchorButton>
           </div>
           </div>
         </div>

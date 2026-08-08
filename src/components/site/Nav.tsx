@@ -2,12 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { FgLogo } from "@/components/brand/FgLogo";
+import { SiteLinkButton } from "@/components/site/SiteButton";
 
 const links = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About Us" },
   { to: "/media", label: "Media Wing" },
-  { to: "/technology", label: "Technology" },
+  { to: "/technology", label: "InViGIL" },
+  { to: "/viera", label: "ViERA" },
   { to: "/automobiles", label: "Automobiles" },
   { to: "/operations", label: "Operations" },
   { to: "/awards", label: "HIT ViERA Awards" },
@@ -44,18 +46,12 @@ export function Nav() {
           </div>
 
           <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
-            <Link
-              to="/sponsorship"
-              className="hidden shrink-0 whitespace-nowrap rounded-xl border border-gold/40 px-3 py-2 text-xs font-semibold text-gold transition-colors hover:bg-gold/10 lg:inline-flex xl:px-4 xl:py-2.5 xl:text-sm"
-            >
+            <SiteLinkButton to="/sponsorship" variant="navSponsor" size="nav" className="hidden lg:inline-flex">
               Sponsor
-            </Link>
-            <Link
-              to="/nominate"
-              className="hidden shrink-0 whitespace-nowrap rounded-xl bg-gold px-3.5 py-2 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90 lg:inline-flex xl:px-5 xl:py-2.5 xl:text-sm"
-            >
+            </SiteLinkButton>
+            <SiteLinkButton to="/nominate" variant="navNominate" size="nav" className="hidden lg:inline-flex">
               Nominate
-            </Link>
+            </SiteLinkButton>
             <button
               aria-label="Toggle menu"
               onClick={() => setOpen((v) => !v)}
@@ -80,20 +76,24 @@ export function Nav() {
               {l.label}
             </Link>
           ))}
-          <Link
+          <SiteLinkButton
             to="/sponsorship"
+            variant="navSponsor"
+            size="md"
+            className="block w-full px-3 py-3 lg:hidden"
             onClick={() => setOpen(false)}
-            className="block w-full rounded-lg border border-gold/30 bg-gold/5 px-3 py-3 text-left text-base font-medium text-gold"
           >
             Sponsor
-          </Link>
-          <Link
+          </SiteLinkButton>
+          <SiteLinkButton
             to="/nominate"
+            variant="navNominate"
+            size="md"
+            className="block w-full px-3 py-3 lg:hidden"
             onClick={() => setOpen(false)}
-            className="block w-full rounded-lg bg-gold/10 px-3 py-3 text-left text-base font-medium text-gold"
           >
             Nominate
-          </Link>
+          </SiteLinkButton>
         </div>
       )}
     </nav>

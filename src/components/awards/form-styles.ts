@@ -1,4 +1,5 @@
 /** Reference-aligned form field styles (#111a33 inputs, amber focus) */
+import { siteButtonClass } from "@/lib/site-buttons";
 export const fieldClass =
   "w-full rounded-lg border border-gray-700 bg-[#111a33] px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-gray-500 focus:border-amber-500 focus:outline-none md:text-base";
 
@@ -30,14 +31,11 @@ export const fileDropzoneClass =
 export const fileInputClass =
   "w-full text-sm text-gray-400 file:mr-4 file:rounded-full file:border-0 file:bg-amber-500/10 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-amber-500 hover:file:bg-amber-500/20";
 
-export const submitButtonClass =
-  "w-full rounded-lg bg-gradient-to-r from-amber-600 to-yellow-600 py-4 text-lg font-bold text-white transition-all hover:shadow-[0_0_20px_rgba(217,119,6,0.5)] disabled:cursor-not-allowed disabled:opacity-50";
+export const submitButtonClass = `${siteButtonClass("gold", "full")} rounded-xl py-4 text-base md:text-lg font-bold`;
 
-export const secondaryButtonClass =
-  "inline-flex items-center gap-2 rounded-lg border border-gray-700 px-6 py-3 text-sm font-medium text-foreground transition-colors hover:border-amber-500/50 hover:bg-amber-500/5";
+export const secondaryButtonClass = `${siteButtonClass("outline", "md")} rounded-xl border-gray-700 bg-[#0f172a]/80 hover:border-amber-500/50 hover:bg-amber-500/5`;
 
-export const primaryInlineButtonClass =
-  "inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-amber-600 to-yellow-600 px-7 py-3 text-sm font-bold text-white transition-all hover:shadow-[0_0_15px_rgba(217,119,6,0.4)] disabled:cursor-not-allowed disabled:opacity-50";
+export const primaryInlineButtonClass = `${siteButtonClass("gold", "md")} rounded-xl font-bold`;
 
 export function radioCardClass(selected: boolean) {
   return `flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 transition-colors md:px-4 md:py-3 ${

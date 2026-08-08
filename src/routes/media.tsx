@@ -10,6 +10,7 @@ import {
   Radio,
 } from "lucide-react";
 import { PublicationLogo } from "@/components/brand/PublicationLogo";
+import { SiteAnchorButton, SiteLinkButton } from "@/components/site/SiteButton";
 import { ContentCard, HeroAccent, PageSection, SitePageHero } from "@/components/site/PageLayout";
 import {
   editorialPillars,
@@ -78,18 +79,12 @@ function Media() {
               ViERA.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Link
-                to="/publications"
-                className="inline-flex items-center gap-2 rounded-xl bg-gold px-6 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
-              >
+              <SiteLinkButton to="/publications" variant="gold" size="md">
                 Full Publication Profiles <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-6 py-3 text-sm font-semibold hover:bg-accent"
-              >
+              </SiteLinkButton>
+              <SiteLinkButton to="/contact" variant="outline" size="md">
                 Advertise With Us
-              </Link>
+              </SiteLinkButton>
             </div>
           </div>
 
@@ -353,26 +348,21 @@ function Media() {
               digital placement on InViGIL and award campaign media blitzes.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-gold px-7 py-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
-              >
+              <SiteLinkButton to="/contact" variant="gold" size="lg">
                 Advertise With Us <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/awards"
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-7 py-4 text-sm font-semibold hover:bg-accent"
-              >
+              </SiteLinkButton>
+              <SiteLinkButton to="/awards" variant="outline" size="lg">
                 HIT ViERA Awards Media Blitz
-              </Link>
-              <a
+              </SiteLinkButton>
+              <SiteAnchorButton
                 href="https://www.fgco.in"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-7 py-4 text-sm font-semibold hover:bg-accent"
+                variant="outline"
+                size="lg"
               >
                 Visit fgco.in <ExternalLink className="h-4 w-4" />
-              </a>
+              </SiteAnchorButton>
             </div>
           </div>
         </div>

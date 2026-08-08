@@ -9,12 +9,14 @@ import {
   Newspaper,
   Shield,
   Trophy,
+  Zap,
 } from "lucide-react";
 import type { ReactElement } from "react";
 import heroOffice from "@/assets/hero_office.jpg";
 import founderPhoto from "@/assets/ramesh.png";
 import { FgLogo } from "@/components/brand/FgLogo";
 import { PublicationLogo } from "@/components/brand/PublicationLogo";
+import { SiteLinkButton } from "@/components/site/SiteButton";
 import { cardLinkClass, HeroAccent, SectionTitle } from "@/components/site/PageLayout";
 import { TrustStrip } from "@/components/site/TrustStrip";
 import type { PublicationId } from "@/data/brands";
@@ -122,7 +124,7 @@ function EcosystemCard({
   icon: ReactElement<{ size?: number }>;
   title: string;
   desc: string;
-  to: "/media" | "/technology" | "/awards" | "/operations";
+  to: "/media" | "/technology" | "/viera" | "/awards" | "/operations";
 }) {
   return (
     <Link to={to} className={`group ${cardLinkClass()}`}>
@@ -176,24 +178,15 @@ function Index() {
           </p>
 
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link
-              to="/technology"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-viera px-8 py-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:w-auto"
-            >
+            <SiteLinkButton to="/technology" variant="viera" size="lg" className="w-full sm:w-auto">
               <Cpu className="h-4 w-4" /> Discover InViGIL
-            </Link>
-            <Link
-              to="/awards"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gold/40 bg-gold/10 px-8 py-4 text-sm font-semibold text-gold transition-colors hover:bg-gold/20 sm:w-auto"
-            >
+            </SiteLinkButton>
+            <SiteLinkButton to="/awards" variant="goldOutline" size="lg" className="w-full sm:w-auto">
               <Award className="h-4 w-4" /> HIT ViERA Awards
-            </Link>
-            <Link
-              to="/publications"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-8 py-4 text-sm font-semibold transition-colors hover:border-gold/30 sm:w-auto"
-            >
+            </SiteLinkButton>
+            <SiteLinkButton to="/publications" variant="outline" size="lg" className="w-full sm:w-auto">
               <Newspaper className="h-4 w-4" /> Our Publications
-            </Link>
+            </SiteLinkButton>
           </div>
 
           <div className="mt-16 flex flex-col items-center gap-2 text-[0.6rem] tracking-[0.3em] text-muted-foreground">
@@ -247,7 +240,7 @@ function Index() {
             }
           />
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             <EcosystemCard
               icon={<Newspaper size={28} />}
               title="Media Wing"
@@ -256,9 +249,15 @@ function Index() {
             />
             <EcosystemCard
               icon={<Cpu size={28} />}
-              title="Technology"
-              desc="InViGIL — The World's First Virtual Commerce Platform powered by ViERA."
+              title="InViGIL"
+              desc="The World's First Virtual Commerce Platform — built on ViERA intelligence and security."
               to="/technology"
+            />
+            <EcosystemCard
+              icon={<Zap size={28} />}
+              title="ViERA"
+              desc="Virtual Intelligence Enabled Real Actor — your digital replica and intelligence layer."
+              to="/viera"
             />
             <EcosystemCard
               icon={<Trophy size={28} />}
@@ -377,12 +376,9 @@ function Index() {
             Advertise across our print, digital, and virtual commerce network — reaching engaged
             readers and users across India and the globe.
           </p>
-          <Link
-            to="/contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-gold px-7 py-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
-          >
+          <SiteLinkButton to="/contact" variant="gold" size="lg" className="mt-8">
             Get In Touch <ArrowRight className="h-4 w-4" />
-          </Link>
+          </SiteLinkButton>
           </div>
         </div>
       </section>

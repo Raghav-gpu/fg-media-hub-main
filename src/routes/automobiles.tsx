@@ -1,114 +1,243 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
-  ChevronRight,
+  ArrowRight,
+  Battery,
+  Car,
   Cpu,
-  MapPin,
-  Radio,
+  Globe,
   Shield,
-  ShoppingBag,
-  Truck,
+  Wrench,
+  Zap,
 } from "lucide-react";
-import { ContentCard, HeroAccent, IconBadge, PageSection, SitePageHero } from "@/components/site/PageLayout";
+import { SiteLinkButton } from "@/components/site/SiteButton";
+import {
+  ChecklistGrid,
+  HeroAccent,
+  NumberedItem,
+  PageSection,
+  ProseBlock,
+  PullQuote,
+  SectionTitle,
+  SitePageHero,
+  SplitColumns,
+  StepFlow,
+  TagCloud,
+} from "@/components/site/PageLayout";
+import {
+  AUTOMOBILE_HERO,
+  automobilePillars,
+  ecosystemFlow,
+  evPortfolio,
+  fitGaadiLifecycle,
+  fitGaadiSafetyFocus,
+  fitGarageServices,
+  mobilityConnections,
+} from "@/data/automobiles";
 
 export const Route = createFileRoute("/automobiles")({
   head: () => ({
     meta: [
-      { title: "Automobile Wing — FG Media Group" },
+      { title: "Automobile Technologies — FitGaadi, FitGarage & FG EV | FG Media" },
       {
         name: "description",
         content:
-          "Next-generation automotive tech integration, fleet tracking, and virtual showrooms via InViGIL.",
+          "FG Media Automobile Division — FitGaadi safety & 365° vehicle care, FitGarage global service network, and FG Electric Mobility.",
       },
     ],
   }),
   component: Automobiles,
 });
 
-const capabilities = [
-  {
-    icon: ShoppingBag,
-    title: "Virtual Showrooms",
-    text: "Immersive InViGIL virtual spaces where buyers browse, inspect, and engage with vehicles — from any device, anywhere in the world.",
-  },
-  {
-    icon: Truck,
-    title: "Fleet Tracking",
-    text: "Next-generation automotive tech integration with real-time telemetry and encrypted ledger-backed fleet management.",
-  },
-  {
-    icon: MapPin,
-    title: "Connected Mobility",
-    text: "Seamless integration of automotive technology with ViERA intelligence for smarter ownership and dealer networks.",
-  },
-  {
-    icon: Radio,
-    title: "Live Commerce",
-    text: "See, test, engage, and buy in real-time — direct buyer-to-dealer connections through InViGIL virtual commerce.",
-  },
-  {
-    icon: Shield,
-    title: "Trusted Transactions",
-    text: "End-to-end encryption, Cyber Commando oversight, and proactive fraud prevention for every automotive transaction.",
-  },
-  {
-    icon: Cpu,
-    title: "Powered by InViGIL",
-    text: "The Automobile Wing leverages InViGIL's Virtual Commerce Platform — reducing middlemen and connecting global talent and business.",
-  },
-];
-
 function Automobiles() {
   return (
     <div className="animate-fade-in">
       <SitePageHero
-        overline="Special Operations"
+        overline={AUTOMOBILE_HERO.overline}
         title={
           <>
-            Automobile <HeroAccent>Wing</HeroAccent>
+            {AUTOMOBILE_HERO.titleLine}
+            <br />
+            <HeroAccent>{AUTOMOBILE_HERO.accent}</HeroAccent>
           </>
         }
-        subtitle="Next-generation automotive tech integration, fleet tracking, and virtual showrooms via InViGIL — expanding the boundaries of industry through technology and innovation."
-      />
+        subtitle={AUTOMOBILE_HERO.intro}
+      >
+        <SiteLinkButton to="/contact" variant="gold" size="lg">
+          Partner With Us <ArrowRight className="h-4 w-4" />
+        </SiteLinkButton>
+        <SiteLinkButton to="/technology" variant="vieraOutline" size="lg">
+          InViGIL Technology
+        </SiteLinkButton>
+      </SitePageHero>
 
-      <PageSection className="pt-0">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {capabilities.map((c) => (
-            <ContentCard key={c.title}>
-              <IconBadge icon={c.icon} size="md" />
-              <h3 className="mt-5 mb-3 text-xl">{c.title}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">{c.text}</p>
-            </ContentCard>
-          ))}
-        </div>
+      <PageSection className="pt-0" border>
+        <ProseBlock>
+          <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
+            {AUTOMOBILE_HERO.body}
+          </p>
+          <p className="mt-6 text-sm font-medium text-gold">{AUTOMOBILE_HERO.closing}</p>
+        </ProseBlock>
+      </PageSection>
 
-        <div className="fg-card fg-card-featured mt-12 rounded-3xl p-8 md:p-12">
-          <div className="fg-card-inner grid items-center gap-10 lg:grid-cols-2">
-            <div>
-              <p className="section-label">InViGIL Integration</p>
-              <h2 className="mt-3 text-3xl">
-                Drive the Future of <span className="italic text-gold">Automotive Commerce</span>
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
-                Dealers, manufacturers, and buyers connect directly through InViGIL virtual
-                commerce. ViERA enables intelligent matching, verification, and engagement — while
-                Cyber Commandos ensure every interaction remains secure and trustworthy.
-              </p>
+      <PageSection tone="band">
+        <SectionTitle
+          overline="FitGaadi"
+          title={
+            <>
+              Your Vehicle. Your Safety. Your{" "}
+              <span className="italic text-gold">Intelligent Mobility Partner</span>
+            </>
+          }
+          description="Advanced Automobile Safety Technologies and 365° Vehicle Service & Maintenance — safer, smarter ownership."
+        />
+
+        <SplitColumns>
+          <div>
+            <div className="flex items-center gap-3">
+              <Shield className="h-6 w-6 text-gold" aria-hidden />
+              <h3 className="text-2xl font-bold">Automobile Safety Technologies</h3>
             </div>
-            <div className="flex flex-col gap-4 sm:flex-row lg:justify-end">
-              <Link
-                to="/technology"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-viera px-6 py-3.5 text-sm font-semibold text-primary-foreground hover:opacity-90"
-              >
-                Discover InViGIL <ChevronRight size={16} />
-              </Link>
-              <Link
-                to="/operations"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-card px-6 py-3.5 text-sm font-semibold transition-colors hover:border-gold/30"
-              >
-                All Operations
-              </Link>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              FitGaadi helps vehicle owners, families, businesses and fleet operators move towards a
+              more intelligent safety environment.
+            </p>
+            <div className="mt-8">
+              <ChecklistGrid items={fitGaadiSafetyFocus} columns={2} />
             </div>
           </div>
+
+          <div className="lg:border-l lg:border-border/60 lg:pl-12">
+            <div className="flex items-center gap-3">
+              <Car className="h-6 w-6 text-gold" aria-hidden />
+              <h3 className="text-2xl font-bold">365° Vehicle Care</h3>
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              From purchase to daily operation, maintenance, repairs and long-term care — one
+              complete lifecycle ecosystem.
+            </p>
+            <StepFlow steps={fitGaadiLifecycle} className="mt-8" />
+            <p className="mt-6 text-sm text-muted-foreground">
+              One ecosystem for your vehicle&apos;s complete lifecycle.
+            </p>
+          </div>
+        </SplitColumns>
+      </PageSection>
+
+      <PageSection>
+        <SectionTitle
+          overline="FitGarage"
+          title={
+            <>
+              A Global Network of{" "}
+              <span className="italic text-gold">Trusted Automotive Care</span>
+            </>
+          }
+          description="A global chain of technologically enabled garages — global-standard service, repair and end-to-end maintenance."
+        />
+
+        <SplitColumns className="mb-12">
+          <PullQuote tone="gold">
+            <p className="section-label">Global Standard. Local Presence.</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              A connected network of service centres across cities, regions and countries — common
+              service principles, technology-enabled processes and consistent quality standards.
+            </p>
+          </PullQuote>
+          <div>
+            <p className="section-label">End-to-End Services</p>
+            <p className="mt-4 text-lg font-semibold text-foreground">
+              One Garage. Complete Care. Global Standards.
+            </p>
+          </div>
+        </SplitColumns>
+
+        <ChecklistGrid items={fitGarageServices} icon={Wrench} columns={3} />
+      </PageSection>
+
+      <PageSection tone="muted">
+        <SectionTitle
+          overline="FitGaadi + FitGarage"
+          title="The Connected Vehicle-Care Ecosystem"
+          description="Intelligence and digital care from FitGaadi. Physical service and expertise from FitGarage."
+        />
+        <p className="mb-6 text-center text-xs tracking-[0.2em] text-muted-foreground uppercase">
+          Connected journey
+        </p>
+        <StepFlow steps={ecosystemFlow} />
+      </PageSection>
+
+      <PageSection>
+        <SectionTitle
+          overline="Intelligent Automotive Mobility"
+          title={
+            <>
+              Powered by Technology. Designed for{" "}
+              <span className="italic text-viera">Safety</span>
+            </>
+          }
+          description="InViGIL brings virtual showrooms, fleet tracking and connected commerce to the automobile division."
+        />
+        <TagCloud tags={mobilityConnections} tone="viera" />
+        <p className="mx-auto mt-10 max-w-2xl text-center text-sm text-muted-foreground">
+          Making automobile services more transparent, technology-enabled and accessible.
+        </p>
+      </PageSection>
+
+      <PageSection tone="band">
+        <SectionTitle
+          overline="FG Electric Mobility"
+          title={
+            <>
+              The Next Generation Is <span className="italic text-gold">Electric</span>
+            </>
+          }
+          description="FG EV Cars, Commercial Vehicles and Bikes — planned for launch soon."
+        />
+        <div className="divide-y divide-border/70 md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
+          {evPortfolio.map((ev) => (
+            <div key={ev.title} className="px-0 py-8 md:px-8 md:first:pl-0 md:last:pr-0">
+              <Battery className="h-6 w-6 text-viera" aria-hidden />
+              <h3 className="mt-4 text-xl font-bold">{ev.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{ev.text}</p>
+            </div>
+          ))}
+        </div>
+      </PageSection>
+
+      <PageSection>
+        <SectionTitle overline="One Ecosystem. Every Journey." title="Three Powerful Pillars" />
+        <div className="grid md:grid-cols-3 md:gap-0">
+          {automobilePillars.map((pillar, i) => (
+            <NumberedItem
+              key={pillar.name}
+              index={i + 1}
+              title={pillar.name}
+              subtitle={pillar.subtitle}
+              tagline={pillar.tagline}
+              description={pillar.description}
+              highlight={i === 0}
+            />
+          ))}
+        </div>
+      </PageSection>
+
+      <PageSection className="pb-28" tone="muted">
+        <SectionTitle
+          overline="Our Automobile Vision"
+          title="Connected, Intelligent, Serviceable & Electric"
+          description="The automobile of the future will be connected, intelligent, monitored, serviceable, secure and increasingly electric — from safety to maintenance, individual mobility to commercial fleets, conventional to electric."
+          accent={false}
+        />
+        <p className="mx-auto max-w-xl text-center text-sm font-medium text-gold">
+          FG Media Automobile Division — Driving Innovation. Protecting Mobility. Building the Future.
+        </p>
+        <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <SiteLinkButton to="/technology" variant="viera" size="lg">
+            <Globe className="h-4 w-4" /> InViGIL Platform
+          </SiteLinkButton>
+          <SiteLinkButton to="/viera" variant="outline" size="lg">
+            <Zap className="h-4 w-4" /> ViERA Intelligence
+          </SiteLinkButton>
         </div>
       </PageSection>
     </div>

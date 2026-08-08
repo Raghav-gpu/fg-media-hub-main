@@ -178,20 +178,24 @@ export function SectionTitle({
   description,
   centered = true,
   className = "",
+  accent = true,
 }: {
   overline?: string;
   title: ReactNode;
   description?: string;
   centered?: boolean;
   className?: string;
+  accent?: boolean;
 }) {
   return (
-    <div className={`mb-14 md:mb-16 ${centered ? "text-center" : ""} ${className}`}>
+    <div className={`mb-12 md:mb-14 ${centered ? "text-center" : ""} ${className}`}>
       {overline && <p className="section-label">{overline}</p>}
       <h2 className="mt-3 text-3xl md:text-4xl lg:text-5xl">{title}</h2>
-      <div
-        className={`mt-4 h-1 w-24 rounded-full bg-gold ${centered ? "mx-auto" : ""}`}
-      />
+      {accent && (
+        <div
+          className={`mt-4 h-1 w-24 rounded-full bg-gold ${centered ? "mx-auto" : ""}`}
+        />
+      )}
       {description && (
         <p
           className={`mt-5 text-sm leading-relaxed text-muted-foreground md:text-base ${
@@ -205,18 +209,29 @@ export function SectionTitle({
   );
 }
 
+export type SectionTone = "default" | "muted" | "band" | "viera-band";
+
+const sectionToneClass: Record<SectionTone, string> = {
+  default: "",
+  muted: "bg-surface/35",
+  band: "border-y border-border bg-gradient-to-b from-surface/60 to-transparent",
+  "viera-band": "border-y border-border bg-gradient-to-b from-viera/[0.06] to-transparent",
+};
+
 export function PageSection({
   children,
   className = "",
   border = false,
+  tone = "default",
 }: {
   children: ReactNode;
   className?: string;
   border?: boolean;
+  tone?: SectionTone;
 }) {
   return (
     <section
-      className={`mx-auto max-w-7xl px-6 py-20 md:py-24 ${border ? "border-y border-border" : ""} ${className}`}
+      className={`mx-auto max-w-7xl px-6 py-16 md:py-20 ${border ? "border-y border-border" : ""} ${sectionToneClass[tone]} ${className}`}
     >
       {children}
     </section>
@@ -314,4 +329,253 @@ export function IconBadge({
 /** Card shell for link-wrapped cards (ecosystem, operations, etc.) */
 export function cardLinkClass(variant: CardVariant = "default") {
   return `block rounded-2xl p-6 md:p-8 ${cardVariantClass[variant]} fg-card-interactive`;
+}
+
+/** Open prose block — centered narrative without a card shell */
+export function ProseBlock({
+  children,
+  className = "",
+  centered = true,
+}: {
+  children: ReactNode;
+  className?: string;
+  centered?: boolean;
+}) {
+  return (
+    <div
+      className={`${centered ? "mx-auto max-w-3xl text-center" : "max-w-3xl"} ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+/** Feature list row — icon + title + body, divider only */
+export function FeatureList({
+  items,
+  icon: Icon,
+  iconClass = "text-gold",
+  columns = 1,
+}: {
+  items: { title: string; text: string }[];
+  icon?: LucideIcon;
+  iconClass?: string;
+  columns?: 1 | 2;
+}) {
+  return (
+    <div
+      className={`divide-y divide-border/70 ${columns === 2 ? "md:grid md:grid-cols-2 md:divide-y-0 md:gap-x-10" : ""}`}
+    >
+      {items.map((item) => (
+        <div
+          key={item.title}
+          className={`flex gap-4 py-5 md:py-6 ${columns === 2 ? "md:border-b md:border-border/50 md:last:border-0" : ""}`}
+        >
+          {Icon && (
+            <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${iconClass}`} aria-hidden />
+          )}
+          <div>
+            <h3 className="font-semibold text-foreground">{item.title}</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Minimal checklist — no card per item */
+export function ChecklistGrid({
+  items,
+  icon: Icon,
+  iconClass = "text-gold",
+  columns = 2,
+}: {
+  items: string[];
+  icon?: LucideIcon;
+  iconClass?: string;
+  columns?: 2 | 3;
+}) {
+  const colClass = columns === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2";
+  return (
+    <ul className={`grid gap-x-8 gap-y-3 ${colClass}`}>
+      {items.map((item) => (
+        <li key={item} className="flex gap-3 text-sm text-muted-foreground">
+          {Icon ? (
+            <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${iconClass}`} aria-hidden />
+          ) : (
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+          )}
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Pull quote / highlight band without card chrome */
+export function PullQuote({
+  children,
+  tone = "viera",
+  className = "",
+}: {
+  children: ReactNode;
+  tone?: "gold" | "viera";
+  className?: string;
+}) {
+  const border = tone === "gold" ? "border-gold/50" : "border-viera/50";
+  const glow = tone === "gold" ? "from-gold/8" : "from-viera/10";
+  return (
+    <div
+      className={`relative border-l-4 ${border} pl-6 md:pl-10 py-2 ${className}`}
+    >
+      <div
+        className={`pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r ${glow} to-transparent`}
+        aria-hidden
+      />
+      {children}
+    </div>
+  );
+}
+
+/** Horizontal step flow — open layout */
+export function StepFlow({
+  steps,
+  className = "",
+}: {
+  steps: string[];
+  className?: string;
+}) {
+  return (
+    <div className={`flex flex-wrap items-center justify-center gap-2 md:gap-3 ${className}`}>
+      {steps.map((step, i) => (
+        <span key={`${step}-${i}`} className="flex items-center gap-2">
+          <span className="rounded-full border border-border/80 bg-background/40 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-foreground uppercase md:text-sm">
+            {step}
+          </span>
+          {i < steps.length - 1 && (
+            <span className="text-gold/40" aria-hidden>→</span>
+          )}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** Tag cloud — pills without wrapping section in a card */
+export function TagCloud({
+  tags,
+  tone = "viera",
+  className = "",
+}: {
+  tags: string[];
+  tone?: "gold" | "viera";
+  className?: string;
+}) {
+  const pill =
+    tone === "gold"
+      ? "border-gold/30 bg-gold/10 text-gold"
+      : "border-viera/30 bg-viera/10 text-viera";
+  return (
+    <div className={`flex flex-wrap justify-center gap-2 md:gap-3 ${className}`}>
+      {tags.map((tag) => (
+        <span
+          key={tag}
+          className={`rounded-full border px-4 py-2 text-sm font-medium ${pill}`}
+        >
+          {tag}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** Split editorial columns */
+export function SplitColumns({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={`grid gap-10 lg:grid-cols-2 lg:gap-16 ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+/** Numbered pillar column — open, not a card */
+export function NumberedItem({
+  index,
+  title,
+  subtitle,
+  tagline,
+  description,
+  highlight = false,
+}: {
+  index: number;
+  title: string;
+  subtitle?: string;
+  tagline?: string;
+  description: string;
+  highlight?: boolean;
+}) {
+  return (
+    <div
+      className={`border-t border-border pt-8 first:border-t-0 first:pt-0 md:border-t-0 md:pt-0 md:pl-8 md:first:pl-0 md:border-l ${highlight ? "md:border-gold/30" : "md:border-border/60"}`}
+    >
+      <span className="text-3xl font-bold tabular-nums text-muted-foreground/40">
+        {String(index).padStart(2, "0")}
+      </span>
+      {subtitle && <p className="section-label mt-4">{subtitle}</p>}
+      <h3 className="mt-2 text-2xl font-bold">{title}</h3>
+      {tagline && <p className="mt-2 text-sm text-gold">{tagline}</p>}
+      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{description}</p>
+    </div>
+  );
+}
+
+/** Comparison table — light border, no heavy card shell */
+export function CompareTable({
+  headers,
+  rows,
+  highlightCol = 1,
+}: {
+  headers: string[];
+  rows: string[][];
+  highlightCol?: number;
+}) {
+  return (
+    <div className="overflow-x-auto rounded-xl border border-border/80">
+      <table className="w-full min-w-[640px] text-left text-sm">
+        <thead>
+          <tr className="border-b border-border bg-surface/50 text-[0.65rem] tracking-[0.2em] text-muted-foreground uppercase">
+            {headers.map((h, i) => (
+              <th
+                key={h}
+                className={`px-5 py-4 font-medium md:px-6 ${i === highlightCol ? "text-viera" : ""}`}
+              >
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row[0]} className="border-b border-border/70 last:border-0">
+              {row.map((cell, i) => (
+                <td
+                  key={i}
+                  className={`px-5 py-4 md:px-6 ${i === 0 ? "text-muted-foreground" : i === highlightCol ? "text-foreground" : "text-muted-foreground"}`}
+                >
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 }

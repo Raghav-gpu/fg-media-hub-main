@@ -78,10 +78,10 @@ export function Footer() {
               <Link to="/media" className="hover:text-gold">Media Wing</Link>
             </li>
             <li>
-              <Link to="/technology" className="hover:text-gold">InViGIL Technology</Link>
+              <Link to="/technology" className="hover:text-gold">Technology</Link>
             </li>
             <li>
-              <Link to="/viera" className="hover:text-gold">ViERA Platform</Link>
+              <Link to="/viera" className="hover:text-gold">ViERA</Link>
             </li>
             <li>
               <Link to="/automobiles" className="hover:text-gold">Automobiles</Link>
