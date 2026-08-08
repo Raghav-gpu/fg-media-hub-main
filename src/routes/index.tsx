@@ -1,23 +1,35 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ChevronDown, Newspaper, Trophy } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  ChevronDown,
+  ChevronRight,
+  Cpu,
+  Crown,
+  Newspaper,
+  Shield,
+  Trophy,
+} from "lucide-react";
+import type { ReactElement } from "react";
 import heroOffice from "@/assets/hero_office.jpg";
 import { PublicationLogo } from "@/components/brand/PublicationLogo";
+import { cardLinkClass } from "@/components/site/PageLayout";
 import type { PublicationId } from "@/data/brands";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "FG Media Group — Multilingual Journalism & Virtual Commerce" },
+      { title: "FG Media Group — Recognising Excellence. Celebrating Vision." },
       {
         name: "description",
         content:
-          "Three national news weeklies and TEASER, the world's first Virtual Commerce Platform — FG Media Group, Bengaluru, India.",
+          "Trusted multilingual journalism meets InViGIL and ViERA — pioneering media and technology from Bengaluru, India.",
       },
       { property: "og:title", content: "FG Media Group — Media · Technology · India" },
       {
         property: "og:description",
         content:
-          "Trusted multilingual journalism meets the world's first Virtual Commerce Platform.",
+          "Empowering India through world-class Media, groundbreaking Virtual Intelligence (InViGIL), and National Recognition.",
       },
     ],
   }),
@@ -28,8 +40,8 @@ const marquee = [
   "HIT NEWS",
   "HAPPY INDIA TIMES",
   "KURUKSHETRA",
-  "TEASER PLATFORM",
-  "AP MEDIA APPLICATION",
+  "ViERA PLATFORM",
+  "InViGIL",
   "VIRTUAL INTELLIGENCE",
   "FG MEDIA GROUP",
   "NATIONAL ENGLISH WEEKLY",
@@ -40,7 +52,7 @@ const marquee = [
 const stats = [
   ["3", "News Publications"],
   ["5+", "Ventures"],
-  ["10K+", "Features in TEASER"],
+  ["10K+", "Features in ViERA"],
   ["195+", "Countries"],
 ];
 
@@ -50,7 +62,7 @@ const ventures: {
   title: string;
   subtitle: string;
   text: string;
-  to: "/publications" | "/teaser" | "/ap-media";
+  to: "/publications" | "/viera" | "/technology";
   publicationId?: PublicationId;
 }[] = [
   {
@@ -81,69 +93,106 @@ const ventures: {
     publicationId: "kurukshetra",
   },
   {
-    tag: "VIT",
-    tagClass: "border-teaser/50 bg-teaser/15 text-teaser",
-    title: "TEASER",
-    subtitle: "Virtual Commerce Platform",
-    text: "World's First Virtual Commerce Platform — built on Virtual Intelligence Technology beyond conventional AI.",
-    to: "/teaser",
+    tag: "ViERA",
+    tagClass: "border-viera/50 bg-viera/15 text-viera",
+    title: "ViERA",
+    subtitle: "Virtual Intelligence Engine",
+    text: "Virtual Intelligence Enabled Real Actor — powering InViGIL beyond conventional AI.",
+    to: "/viera",
   },
   {
-    tag: "AP",
+    tag: "INV",
     tagClass: "border-gold/40 bg-gold/10 text-gold",
-    title: "AP Media Application",
-    subtitle: "Media Advisory Platform",
-    text: "Comprehensive media advisory and application platform connecting media professionals across India.",
-    to: "/ap-media",
+    title: "InViGIL",
+    subtitle: "Virtual Commerce Platform",
+    text: "World's First Virtual Commerce Platform — built on ViERA intelligence and end-to-end security.",
+    to: "/technology",
   },
 ];
 
+function EcosystemCard({
+  icon,
+  title,
+  desc,
+  to,
+}: {
+  icon: ReactElement<{ size?: number }>;
+  title: string;
+  desc: string;
+  to: "/media" | "/technology" | "/awards" | "/operations";
+}) {
+  return (
+    <Link to={to} className={`group ${cardLinkClass()}`}>
+      <div className="fg-card-inner">
+        <div className="fg-icon-badge mb-6 flex h-14 w-14 items-center justify-center rounded-xl text-gold">
+          {icon}
+        </div>
+        <h3 className="mb-3 font-serif text-xl font-bold">{title}</h3>
+        <p className="mb-6 text-sm leading-relaxed text-muted-foreground">{desc}</p>
+        <div className="flex items-center text-sm font-semibold text-gold transition-transform duration-300 group-hover:translate-x-2">
+          Explore <ChevronRight size={16} className="ml-1" />
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 function Index() {
   return (
-    <>
-      <section className="relative flex min-h-[calc(100vh-5rem)] items-center overflow-hidden">
+    <div className="animate-fade-in">
+      {/* Reference-style hero */}
+      <section className="relative flex min-h-[85vh] items-center justify-center overflow-hidden py-20">
         <img
           src={heroOffice}
-          alt="FG Media Group corporate office"
+          alt=""
+          aria-hidden
           width={1920}
           height={1080}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/70 to-background" />
-        <div className="relative mx-auto w-full max-w-4xl px-6 py-24 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-gold/10 px-5 py-2 text-[0.68rem] tracking-[0.22em] text-gold">
-            <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-            MEDIA · TECHNOLOGY · INDIA
-          </span>
-          <h1 className="mt-10 font-serif text-6xl leading-[0.95] sm:text-7xl md:text-8xl">
-            FG Media
-            <span className="mt-2 block italic text-gold">Group</span>
+        <div className="absolute inset-0 bg-gradient-to-br from-background via-background/85 to-background" />
+        <div className="absolute top-1/2 left-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/5 blur-[100px]" />
+
+        <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
+          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 shadow-[0_0_15px_rgba(209,176,117,0.12)] backdrop-blur-sm">
+            <Crown className="h-4 w-4 text-gold" />
+            <span className="text-xs font-medium tracking-widest text-gold uppercase sm:text-sm">
+              A Legacy of Excellence
+            </span>
+          </div>
+
+          <h1 className="font-serif text-5xl leading-tight font-bold md:text-7xl">
+            Recognising Excellence. <br className="hidden md:block" />
+            <span className="italic text-gold">Celebrating Vision.</span>
           </h1>
-          <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Trusted multilingual journalism meets the world's first Virtual Commerce Platform —
-            pioneering the future of media and technology from Bengaluru, India.
+
+          <p className="mx-auto mt-8 max-w-3xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+            Empowering India through world-class Media, groundbreaking Virtual Intelligence
+            (InViGIL), and National Recognition.
           </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
-              to="/publications"
-              className="inline-flex items-center gap-3 rounded-xl bg-gold px-7 py-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              to="/technology"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-viera px-8 py-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:w-auto"
             >
-              <Newspaper className="h-4 w-4" /> Our Publications <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              to="/teaser"
-              className="inline-flex items-center gap-3 rounded-xl border border-teaser/40 bg-teaser/20 px-7 py-4 text-sm font-semibold text-foreground transition-colors hover:bg-teaser/30"
-            >
-              Discover TEASER
+              <Cpu className="h-4 w-4" /> Discover InViGIL
             </Link>
             <Link
               to="/awards"
-              className="inline-flex items-center gap-3 rounded-xl border border-gold/40 bg-gold/10 px-7 py-4 text-sm font-semibold text-gold transition-colors hover:bg-gold/20"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gold/40 bg-gold/10 px-8 py-4 text-sm font-semibold text-gold transition-colors hover:bg-gold/20 sm:w-auto"
             >
-              <Trophy className="h-4 w-4" /> HIT ViERA Awards 2026
+              <Award className="h-4 w-4" /> HIT ViERA Awards
+            </Link>
+            <Link
+              to="/publications"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-8 py-4 text-sm font-semibold transition-colors hover:border-gold/30 sm:w-auto"
+            >
+              <Newspaper className="h-4 w-4" /> Our Publications
             </Link>
           </div>
-          <div className="mt-20 flex flex-col items-center gap-2 text-[0.6rem] tracking-[0.3em] text-muted-foreground">
+
+          <div className="mt-16 flex flex-col items-center gap-2 text-[0.6rem] tracking-[0.3em] text-muted-foreground">
             SCROLL
             <ChevronDown className="h-4 w-4 animate-bounce" />
           </div>
@@ -153,10 +202,7 @@ function Index() {
       <div className="overflow-hidden border-y border-border bg-surface py-6">
         <div className="marquee-track flex w-max gap-12 whitespace-nowrap">
           {[...marquee, ...marquee].map((m, i) => (
-            <span
-              key={i}
-              className="text-xs tracking-[0.25em] text-muted-foreground"
-            >
+            <span key={i} className="text-xs tracking-[0.25em] text-muted-foreground">
               · {m}
             </span>
           ))}
@@ -168,18 +214,59 @@ function Index() {
           {stats.map(([n, l]) => (
             <div
               key={l}
-              className="rounded-2xl border border-border bg-card px-8 py-12 text-center"
+              className={`fg-card fg-card-stat fg-card-interactive rounded-2xl px-8 py-12 text-center`}
             >
-              <p className="font-serif text-5xl text-gold">{n}</p>
-              <p className="mt-3 text-[0.68rem] tracking-[0.2em] text-muted-foreground uppercase">
-                {l}
-              </p>
+              <div className="fg-card-inner">
+                <p className="font-serif text-5xl text-gold">{n}</p>
+                <p className="mt-3 text-[0.68rem] tracking-[0.2em] text-muted-foreground uppercase">
+                  {l}
+                </p>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-24">
+      <section className="border-t border-border bg-surface/50 py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-14 text-center">
+            <p className="section-label">Ecosystem</p>
+            <h2 className="mt-3 font-serif text-4xl md:text-5xl">
+              The FG Media Group <span className="italic text-gold">Ecosystem</span>
+            </h2>
+            <div className="mx-auto mt-4 h-1 w-24 rounded-full bg-gold" />
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <EcosystemCard
+              icon={<Newspaper size={28} />}
+              title="Media Wing"
+              desc="National News Weeklies including HIT NEWS, Happy India Times, InViGIL & Kurukshetra."
+              to="/media"
+            />
+            <EcosystemCard
+              icon={<Cpu size={28} />}
+              title="Technology"
+              desc="InViGIL — The World's First Virtual Commerce Platform powered by ViERA."
+              to="/technology"
+            />
+            <EcosystemCard
+              icon={<Trophy size={28} />}
+              title="Excellence Awards"
+              desc="HIT ViERA National Awards recognizing extraordinary individuals & institutions."
+              to="/awards"
+            />
+            <EcosystemCard
+              icon={<Shield size={28} />}
+              title="Special Operations"
+              desc="Automobiles, Supply Chain, Investigations, and hyper-secure E-commerce."
+              to="/operations"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-24">
         <p className="section-label">Our Portfolio</p>
         <h2 className="mt-4 font-serif text-5xl md:text-6xl">
           Ventures & <span className="italic text-gold">Platforms</span>
@@ -189,8 +276,9 @@ function Index() {
           {ventures.map((v) => (
             <article
               key={v.title}
-              className="flex flex-col rounded-2xl border border-border bg-card p-8 transition-colors hover:border-gold/30"
+              className="fg-card fg-card-interactive flex flex-col rounded-2xl p-8"
             >
+              <div className="fg-card-inner flex flex-col flex-1">
               {v.publicationId && (
                 <div className="mb-6 flex h-14 items-center">
                   <PublicationLogo id={v.publicationId} size="sm" />
@@ -214,13 +302,15 @@ function Index() {
               >
                 Learn more <ArrowRight className="h-3.5 w-3.5" />
               </Link>
+              </div>
             </article>
           ))}
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-6 pb-24">
-        <div className="grid gap-12 rounded-3xl border border-border bg-surface p-10 md:grid-cols-2 md:p-16">
+        <div className="fg-card rounded-3xl p-10 md:grid-cols-2 md:p-16">
+          <div className="fg-card-inner grid gap-12 md:grid-cols-2">
           <div>
             <div className="flex flex-wrap gap-3 text-[0.65rem] tracking-[0.2em] text-muted-foreground uppercase">
               <span className="rounded-full border border-border px-4 py-1.5">Est. 14 Jan 2020</span>
@@ -236,13 +326,13 @@ function Index() {
           <div className="space-y-5 text-sm leading-relaxed text-muted-foreground">
             <p>
               Founded by Mr. Ramesh Babu Pasupuleti — a professional with a dual background in Media
-              and Information Technology — FG Media Group bridges the worlds of trusted journalism
-              and frontier technology.
+              and Information Technology — FG Media Group bridges trusted journalism and frontier
+              technology.
             </p>
             <p>
               From three respected news weeklies reaching millions of readers across India, to
-              pioneering TEASER — the world's first Virtual Commerce Platform — we build solutions
-              that are safe, user-friendly, and meaningful.
+              pioneering InViGIL — the world's first Virtual Commerce Platform powered by ViERA — we
+              build solutions that are safe, user-friendly, and meaningful.
             </p>
             <Link
               to="/about"
@@ -251,11 +341,13 @@ function Index() {
               Our full story <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
+          </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-6 pb-28">
-        <div className="rounded-3xl border border-gold/25 bg-gold/[0.06] p-10 text-center md:p-16">
+        <div className="fg-card fg-card-featured rounded-3xl p-10 text-center md:p-16">
+          <div className="fg-card-inner">
           <h2 className="font-serif text-4xl md:text-5xl">Partner With FG Media Group</h2>
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             Advertise across our print, digital, and virtual commerce network — reaching engaged
@@ -267,8 +359,9 @@ function Index() {
           >
             Get In Touch <ArrowRight className="h-4 w-4" />
           </Link>
+          </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

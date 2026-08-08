@@ -24,12 +24,12 @@ export function NominateBrief() {
   return (
     <div className="flex flex-col">
       <p className="section-label">Official Portal</p>
-      <h1 className="mt-3 font-serif text-3xl leading-[1.08] md:text-4xl lg:text-[2.75rem]">
-        HIT Awards <span className="italic text-gold">Nomination Portal</span>
+      <h1 className="mt-3 text-3xl font-bold leading-[1.08] md:text-4xl lg:text-[2.75rem]">
+        HIT Awards <span className="text-amber-500">Nomination Portal</span>
       </h1>
 
-      <blockquote className="relative mt-6 border-l-2 border-gold/50 pl-5">
-        <p className="font-serif text-lg leading-snug text-foreground/90 md:text-xl">
+      <blockquote className="relative mt-6 border-l-2 border-amber-500/50 pl-5">
+        <p className="text-lg leading-snug text-foreground/90 md:text-xl">
           {AWARDS_TAGLINE}
         </p>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -52,9 +52,9 @@ export function NominateBrief() {
         <div className="relative flex flex-col items-center">
           <article className="w-full max-w-[220px] rounded-2xl border border-gold/45 bg-gradient-to-b from-gold/15 to-gold/[0.04] px-5 py-5 text-center shadow-[0_0_40px_-12px_rgba(209,176,117,0.35)]">
             <Sparkles className="mx-auto h-4 w-4 text-gold" />
-            <p className="mt-2 text-[0.65rem] tracking-[0.2em] text-gold uppercase">Tier I</p>
-            <p className="mt-1 font-serif text-xl">{champion.shortName}</p>
-            <p className="mt-2 font-serif text-3xl text-gold">{champion.cashAward}</p>
+            <p className="mt-2 text-[0.65rem] tracking-[0.2em] text-amber-500 uppercase">Tier I</p>
+            <p className="mt-1 text-xl font-bold">{champion.shortName}</p>
+            <p className="mt-2 text-3xl font-bold text-amber-400">{champion.cashAward}</p>
           </article>
 
           <div className="mt-3 grid w-full grid-cols-2 gap-3">
@@ -66,8 +66,8 @@ export function NominateBrief() {
                 <p className="text-[0.6rem] tracking-[0.18em] text-muted-foreground uppercase">
                   Tier {tier.tier === 2 ? "II" : "III"}
                 </p>
-                <p className="mt-1 font-serif text-base">{tier.shortName}</p>
-                <p className="mt-1 font-serif text-lg text-gold">
+                <p className="mt-1 text-base font-semibold">{tier.shortName}</p>
+                <p className="mt-1 text-lg font-bold text-amber-400">
                   {tier.cashAward}
                   {tier.cashNote ? <span className="text-xs text-muted-foreground"> each</span> : null}
                 </p>
@@ -84,7 +84,7 @@ export function NominateBrief() {
             key={item.label}
             className="rounded-xl border border-border/60 bg-card/40 px-3 py-4 text-center backdrop-blur-sm"
           >
-            <dt className="font-serif text-xl text-gold md:text-2xl">{item.value}</dt>
+            <dt className="text-xl font-bold text-amber-400 md:text-2xl">{item.value}</dt>
             <dd className="mt-1 text-[0.65rem] leading-tight tracking-wide text-muted-foreground uppercase">
               {item.label}
             </dd>

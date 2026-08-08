@@ -1,16 +1,20 @@
 import { Link } from "@tanstack/react-router";
 import { Globe, Mail, MapPin, Phone } from "lucide-react";
-import { FgLogo } from "@/components/brand/FgLogo";
 
 export function Footer() {
   return (
     <footer className="border-t border-border bg-surface">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <FgLogo size="md" />
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-4">
+        <div className="lg:col-span-1">
+          <div className="flex items-center">
+            <Globe className="h-8 w-8 text-gold" />
+            <span className="ml-3 font-serif text-xl font-bold tracking-wider text-gold">
+              FG MEDIA
+            </span>
+          </div>
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-            FG Media and Safety Technologies Pvt Ltd — Bridging trusted journalism with frontier
-            Virtual Intelligence Technology.
+            A premium global initiative empowering communities through quality journalism,
+            groundbreaking Virtual Intelligence (InViGIL), and national recognition of excellence.
           </p>
           <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
             <li className="flex items-center gap-3">
@@ -33,44 +37,28 @@ export function Footer() {
           <h3 className="section-label font-sans">Quick Links</h3>
           <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
             <li>
-              <Link to="/about" className="hover:text-gold">
-                About FG Media Group
-              </Link>
+              <Link to="/" className="hover:text-gold">Home</Link>
             </li>
             <li>
-              <Link to="/publications" className="hover:text-gold">
-                Our Publications
-              </Link>
+              <Link to="/about" className="hover:text-gold">About Us</Link>
             </li>
             <li>
-              <Link to="/teaser" className="hover:text-gold">
-                TEASER Platform
-              </Link>
+              <Link to="/media" className="hover:text-gold">Media Publications</Link>
             </li>
             <li>
-              <Link to="/ap-media" className="hover:text-gold">
-                AP Media Application
-              </Link>
+              <Link to="/technology" className="hover:text-gold">InViGIL Technology</Link>
             </li>
             <li>
-              <Link to="/awards" className="hover:text-gold">
-                Awards 2026
-              </Link>
+              <Link to="/viera" className="hover:text-gold">ViERA Platform</Link>
             </li>
             <li>
-              <Link to="/nominate" className="hover:text-gold">
-                Nominate
-              </Link>
+              <Link to="/automobiles" className="hover:text-gold">Automobiles</Link>
             </li>
             <li>
-              <Link to="/sponsorship" className="hover:text-gold">
-                Sponsorship
-              </Link>
+              <Link to="/awards" className="hover:text-gold">HIT ViERA Awards</Link>
             </li>
             <li>
-              <Link to="/contact" className="hover:text-gold">
-                Contact Us
-              </Link>
+              <Link to="/contact" className="hover:text-gold">Contact Us</Link>
             </li>
           </ul>
         </div>
@@ -82,7 +70,7 @@ export function Footer() {
               ["HIT News", "English Weekly"],
               ["Happy India Times", "Telugu Weekly"],
               ["Kurukshetra", "Kannada Weekly"],
-              ["AP Media Application", "Media Advisory Platform"],
+              ["InViGIL", "Virtual Commerce Platform"],
             ].map(([t, s]) => (
               <li key={t}>
                 <span className="block text-foreground">{t}</span>
@@ -93,20 +81,21 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="section-label font-sans">TEASER Platform</h3>
-          <div className="mt-5 rounded-xl border border-border bg-card p-5">
-            <p className="font-serif text-2xl">TEASER®</p>
+          <h3 className="section-label font-sans">Powered by ViERA</h3>
+          <div className="fg-card mt-5 rounded-xl p-5">
+            <div className="fg-card-inner">
+            <p className="font-serif text-2xl">InViGIL</p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              World's First Virtual Commerce Platform — Built on Virtual Intelligence Technology
+              World's First Virtual Commerce Platform — powered by ViERA (Virtual Intelligence
+              Enabled Real Actor)
             </p>
-            <a
-              href="https://teaser.live"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to="/technology"
               className="mt-4 inline-block text-sm font-medium text-gold hover:underline"
             >
-              teaser.live →
-            </a>
+              Discover InViGIL →
+            </Link>
+            </div>
           </div>
         </div>
       </div>
@@ -119,7 +108,7 @@ export function Footer() {
               href="https://www.devindays.com"
               target="_blank"
               rel="noreferrer"
-              className="mt-1.5 inline-block text-muted-foreground/70 transition-colors duration-200 hover:text-gold"
+              className="mt-1.5 inline-block text-muted-foreground/70 transition-colors hover:text-gold"
             >
               Powered by DevInDays
             </a>

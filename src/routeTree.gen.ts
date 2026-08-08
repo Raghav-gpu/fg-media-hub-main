@@ -12,12 +12,17 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ApMediaRouteImport } from './routes/ap-media'
+import { Route as AutomobilesRouteImport } from './routes/automobiles'
 import { Route as AwardsRouteImport } from './routes/awards'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as MediaRouteImport } from './routes/media'
 import { Route as NominateRouteImport } from './routes/nominate'
+import { Route as OperationsRouteImport } from './routes/operations'
 import { Route as PublicationsRouteImport } from './routes/publications'
 import { Route as SponsorshipRouteImport } from './routes/sponsorship'
 import { Route as TeaserRouteImport } from './routes/teaser'
+import { Route as TechnologyRouteImport } from './routes/technology'
+import { Route as VieraRouteImport } from './routes/viera'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,6 +39,11 @@ const ApMediaRoute = ApMediaRouteImport.update({
   path: '/ap-media',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AutomobilesRoute = AutomobilesRouteImport.update({
+  id: '/automobiles',
+  path: '/automobiles',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AwardsRoute = AwardsRouteImport.update({
   id: '/awards',
   path: '/awards',
@@ -44,9 +54,19 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MediaRoute = MediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NominateRoute = NominateRouteImport.update({
   id: '/nominate',
   path: '/nominate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OperationsRoute = OperationsRouteImport.update({
+  id: '/operations',
+  path: '/operations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PublicationsRoute = PublicationsRouteImport.update({
@@ -64,40 +84,65 @@ const TeaserRoute = TeaserRouteImport.update({
   path: '/teaser',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TechnologyRoute = TechnologyRouteImport.update({
+  id: '/technology',
+  path: '/technology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VieraRoute = VieraRouteImport.update({
+  id: '/viera',
+  path: '/viera',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ap-media': typeof ApMediaRoute
+  '/automobiles': typeof AutomobilesRoute
   '/awards': typeof AwardsRoute
   '/contact': typeof ContactRoute
+  '/media': typeof MediaRoute
   '/nominate': typeof NominateRoute
+  '/operations': typeof OperationsRoute
   '/publications': typeof PublicationsRoute
   '/sponsorship': typeof SponsorshipRoute
   '/teaser': typeof TeaserRoute
+  '/technology': typeof TechnologyRoute
+  '/viera': typeof VieraRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ap-media': typeof ApMediaRoute
+  '/automobiles': typeof AutomobilesRoute
   '/awards': typeof AwardsRoute
   '/contact': typeof ContactRoute
+  '/media': typeof MediaRoute
   '/nominate': typeof NominateRoute
+  '/operations': typeof OperationsRoute
   '/publications': typeof PublicationsRoute
   '/sponsorship': typeof SponsorshipRoute
   '/teaser': typeof TeaserRoute
+  '/technology': typeof TechnologyRoute
+  '/viera': typeof VieraRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ap-media': typeof ApMediaRoute
+  '/automobiles': typeof AutomobilesRoute
   '/awards': typeof AwardsRoute
   '/contact': typeof ContactRoute
+  '/media': typeof MediaRoute
   '/nominate': typeof NominateRoute
+  '/operations': typeof OperationsRoute
   '/publications': typeof PublicationsRoute
   '/sponsorship': typeof SponsorshipRoute
   '/teaser': typeof TeaserRoute
+  '/technology': typeof TechnologyRoute
+  '/viera': typeof VieraRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -105,46 +150,66 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ap-media'
+    | '/automobiles'
     | '/awards'
     | '/contact'
+    | '/media'
     | '/nominate'
+    | '/operations'
     | '/publications'
     | '/sponsorship'
     | '/teaser'
+    | '/technology'
+    | '/viera'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/ap-media'
+    | '/automobiles'
     | '/awards'
     | '/contact'
+    | '/media'
     | '/nominate'
+    | '/operations'
     | '/publications'
     | '/sponsorship'
     | '/teaser'
+    | '/technology'
+    | '/viera'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/ap-media'
+    | '/automobiles'
     | '/awards'
     | '/contact'
+    | '/media'
     | '/nominate'
+    | '/operations'
     | '/publications'
     | '/sponsorship'
     | '/teaser'
+    | '/technology'
+    | '/viera'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ApMediaRoute: typeof ApMediaRoute
+  AutomobilesRoute: typeof AutomobilesRoute
   AwardsRoute: typeof AwardsRoute
   ContactRoute: typeof ContactRoute
+  MediaRoute: typeof MediaRoute
   NominateRoute: typeof NominateRoute
+  OperationsRoute: typeof OperationsRoute
   PublicationsRoute: typeof PublicationsRoute
   SponsorshipRoute: typeof SponsorshipRoute
   TeaserRoute: typeof TeaserRoute
+  TechnologyRoute: typeof TechnologyRoute
+  VieraRoute: typeof VieraRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -170,6 +235,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApMediaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/automobiles': {
+      id: '/automobiles'
+      path: '/automobiles'
+      fullPath: '/automobiles'
+      preLoaderRoute: typeof AutomobilesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/awards': {
       id: '/awards'
       path: '/awards'
@@ -184,11 +256,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/media': {
+      id: '/media'
+      path: '/media'
+      fullPath: '/media'
+      preLoaderRoute: typeof MediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nominate': {
       id: '/nominate'
       path: '/nominate'
       fullPath: '/nominate'
       preLoaderRoute: typeof NominateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/operations': {
+      id: '/operations'
+      path: '/operations'
+      fullPath: '/operations'
+      preLoaderRoute: typeof OperationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/publications': {
@@ -212,6 +298,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TeaserRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/technology': {
+      id: '/technology'
+      path: '/technology'
+      fullPath: '/technology'
+      preLoaderRoute: typeof TechnologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/viera': {
+      id: '/viera'
+      path: '/viera'
+      fullPath: '/viera'
+      preLoaderRoute: typeof VieraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -219,12 +319,17 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ApMediaRoute: ApMediaRoute,
+  AutomobilesRoute: AutomobilesRoute,
   AwardsRoute: AwardsRoute,
   ContactRoute: ContactRoute,
+  MediaRoute: MediaRoute,
   NominateRoute: NominateRoute,
+  OperationsRoute: OperationsRoute,
   PublicationsRoute: PublicationsRoute,
   SponsorshipRoute: SponsorshipRoute,
   TeaserRoute: TeaserRoute,
+  TechnologyRoute: TechnologyRoute,
+  VieraRoute: VieraRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

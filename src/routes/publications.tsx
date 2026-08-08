@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { PublicationLogo } from "@/components/brand/PublicationLogo";
-import type { PublicationId } from "@/data/brands";
+import { publicationProfiles } from "@/data/publications";
 
 export const Route = createFileRoute("/publications")({
   head: () => ({
@@ -22,68 +22,6 @@ export const Route = createFileRoute("/publications")({
   component: Publications,
 });
 
-const pubs: {
-  id: PublicationId;
-  code: string;
-  accent: string;
-  badge: string;
-  kicker: string;
-  title: string;
-  native: string;
-  text: string;
-  tags: string[];
-  quote: string;
-  print: string;
-  coverage: string;
-}[] = [
-  {
-    id: "hit-news",
-    accent: "text-en",
-    badge: "border-en/40 bg-en/10 text-en",
-    kicker: "National English Weekly",
-    title: "HIT News",
-    native: "Happy India Techs News",
-    text: "FG Media Group's flagship English-language weekly. Research and Development, Science and Technology, Culture, Indian Heritage, Business, Women Empowerment, Urban Development, and Investigative Journalism.",
-    tags: [
-      "National & International News",
-      "Business & Technology",
-      "Science & Research",
-      "Social Affairs",
-    ],
-    quote: '"Hit the Truth. Every Time."',
-    print: "10 Lakh+",
-    coverage: "Pan India",
-  },
-  {
-    id: "happy-india-times",
-    code: "TE",
-    accent: "text-te",
-    badge: "border-te/40 bg-te/10 text-te",
-    kicker: "National Telugu Weekly",
-    title: "Happy India Times",
-    native: "హ్యాపీ ఇండియా టైమ్స్",
-    text: "Quality news for Telugu-speaking communities — Positivity, Progressive, Creative, Innovative and healthy information for happy living. Encourages entrepreneurship, education, research, and women empowerment.",
-    tags: ["Progressive News", "Entrepreneurship", "Cultural Stories", "Community Focus"],
-    quote: '"సంతోషమైన భారతానికి వార్తలు"',
-    print: "5 Lakh+",
-    coverage: "Andhra Pradesh & Telangana",
-  },
-  {
-    id: "kurukshetra",
-    code: "KA",
-    accent: "text-ka",
-    badge: "border-ka/40 bg-ka/10 text-ka",
-    kicker: "National Kannada Weekly",
-    title: "Kurukshetra",
-    native: "ಕುರುಕ್ಷೇತ್ರ ವರದ ವ್ಯಭವ",
-    text: "Empowering Kannada-speaking communities with quality news and information. Kurukshetra provides necessary advertising and promotional support to subscribers across Karnataka.",
-    tags: ["Karnataka Focus", "Kannada Culture", "Regional Politics", "Local Business"],
-    quote: '"ಕನ್ನಡ ನಾಡಿನ ದನಿ"',
-    print: "5 Lakh+",
-    coverage: "Karnataka State",
-  },
-];
-
 function Publications() {
   return (
     <>
@@ -99,7 +37,7 @@ function Publications() {
       </section>
 
       <section className="mx-auto max-w-7xl space-y-8 px-6 pb-24">
-        {pubs.map((p) => (
+        {publicationProfiles.map((p) => (
           <article
             key={p.title}
             className="grid overflow-hidden rounded-3xl border border-border bg-card lg:grid-cols-[260px_1fr_260px]"

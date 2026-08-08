@@ -1,27 +1,18 @@
 import { FeatureGrid } from "@/components/awards/FeatureGrid";
-import { SectionHeader } from "@/components/awards/SectionHeader";
 import { INVIGIL_INTRO, invigilPillars } from "@/data/awards";
 
-type InvigilSectionProps = {
-  className?: string;
-  centered?: boolean;
-};
-
-export function InvigilSection({ className = "", centered = false }: InvigilSectionProps) {
+/** InViGIL Application body — used only on the /technology page */
+export function InvigilSection() {
   return (
-    <div className={className}>
-      <SectionHeader
-        overline="InViGIL Application"
-        title={
-          <>
-            Intelligence Beyond <span className="italic text-gold">Vision</span>
-          </>
-        }
-        description={INVIGIL_INTRO}
-        className={centered ? "mx-auto text-center" : undefined}
-      />
+    <div>
+      <div className="max-w-3xl">
+        <p className="section-label">Application Description</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+          {INVIGIL_INTRO}
+        </p>
+      </div>
 
-      <div className={`mt-6 flex flex-wrap gap-2 ${centered ? "justify-center" : ""}`}>
+      <div className="mt-6 flex flex-wrap gap-2">
         {invigilPillars.map((pillar) => (
           <span
             key={pillar}

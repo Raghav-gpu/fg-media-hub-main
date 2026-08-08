@@ -40,8 +40,8 @@ export function SponsorshipTierCard({ tier, selected, onSelect }: SponsorshipTie
 
       <div className="text-center">
         <p className="section-label">{tier.role}</p>
-        <h3 className="mt-2 font-serif text-lg leading-snug md:text-xl">{tier.name}</h3>
-        <p className="mt-4 font-serif text-3xl text-gold">{tier.investment}</p>
+        <h3 className="mt-2 text-lg font-bold leading-snug md:text-xl">{tier.name}</h3>
+        <p className="mt-4 text-3xl font-bold text-amber-400">{tier.investment}</p>
         <p className="mt-1 text-xs text-muted-foreground">
           {tier.spots} {tier.spots === 1 ? "Exclusive Spot" : "Spots"}
         </p>

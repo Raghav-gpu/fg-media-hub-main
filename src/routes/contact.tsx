@@ -3,6 +3,15 @@ import { Globe, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { FgLogo } from "@/components/brand/FgLogo";
+import {
+  errorClass,
+  fieldClass,
+  labelClass,
+  selectClass,
+  submitButtonClass,
+  textareaClass,
+} from "@/components/awards/form-styles";
+import { FormPanel } from "@/components/awards/FormPrimitives";
 import { Toaster } from "@/components/ui/sonner";
 import { emailField, nameField, requiredTextField, validateField } from "@/lib/form-validation";
 
@@ -13,7 +22,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Get in touch with FG Media Group in Bengaluru for advertising, partnerships, the TEASER platform, AP Media Application or press inquiries.",
+          "Get in touch with FG Media Group in Bengaluru for advertising, partnerships, ViERA, InViGIL or press inquiries.",
       },
       { property: "og:title", content: "Contact FG Media Group" },
       {
@@ -28,7 +37,7 @@ export const Route = createFileRoute("/contact")({
 const details = [
   { icon: Globe, label: "Website", value: "www.fgco.in" },
   { icon: Mail, label: "Email", value: "info@fgco.in" },
-  { icon: Mail, label: "CEO Email", value: "ceo.teaser@gmail.com" },
+  { icon: Mail, label: "CEO Email", value: "ceo@fgco.in" },
   { icon: Phone, label: "Mobile", value: "+91 73820 98888" },
   { icon: MessageCircle, label: "WhatsApp", value: "+91 89850 98888" },
   { icon: MapPin, label: "Office", value: "#107, 2nd Main, MLA Layout, RT Nagar, Bengaluru 560032" },
@@ -37,16 +46,12 @@ const details = [
 const inquiryTypes = [
   "General Inquiry",
   "Advertising & Partnerships",
-  "TEASER Platform",
+  "ViERA Platform",
   "Publications",
-  "AP Media Application",
+  "InViGIL Technology",
   "Press & Media",
   "Other",
 ];
-
-const fieldClass =
-  "mt-3 w-full rounded-xl border border-border bg-black/50 px-4 py-3.5 text-sm text-foreground outline-none placeholder:text-muted-foreground/60 focus:border-gold/50";
-const labelClass = "text-[0.65rem] tracking-[0.2em] text-muted-foreground uppercase";
 
 function Contact() {
   const [sending, setSending] = useState(false);
@@ -87,127 +92,127 @@ function Contact() {
       <Toaster />
       <section className="mx-auto max-w-7xl px-6 py-24">
         <p className="section-label">Get In Touch</p>
-        <h1 className="mt-4 font-serif text-5xl leading-[1.05] md:text-7xl">
-          Contact <span className="italic text-gold">Us</span>
+        <h1 className="mt-4 text-5xl font-bold leading-[1.05] md:text-7xl">
+          Contact <span className="text-amber-500">Us</span>
         </h1>
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-12 px-6 pb-28 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <h2 className="font-serif text-3xl">Let's Connect</h2>
-          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-            Whether you're interested in advertising, partnerships, the TEASER platform, AP Media
-            Application, or have a press inquiry — we'd love to hear from you.
+          <h2 className="text-3xl font-bold">Let&apos;s Connect</h2>
+          <p className="mt-5 text-sm leading-relaxed text-gray-400">
+            Whether you&apos;re interested in advertising, partnerships, ViERA, InViGIL, or have a
+            press inquiry — we&apos;d love to hear from you.
           </p>
 
           <ul className="mt-10 space-y-4">
             {details.map((d) => (
               <li
                 key={d.label}
-                className="flex items-start gap-4 rounded-2xl border border-border bg-card p-5"
+                className="flex items-start gap-4 rounded-lg border border-gray-800 bg-[#111a33] p-5"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-accent">
-                  <d.icon className="h-4 w-4 text-gold" />
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-[#0f172a]">
+                  <d.icon className="h-4 w-4 text-amber-500" />
                 </span>
                 <div>
-                  <p className={labelClass}>{d.label}</p>
-                  <p className="mt-1 text-sm">{d.value}</p>
+                  <p className="text-sm font-medium text-gray-400">{d.label}</p>
+                  <p className="mt-1 text-sm text-foreground">{d.value}</p>
                 </div>
               </li>
             ))}
           </ul>
 
-          <div className="mt-8 flex items-start gap-4 rounded-2xl border border-gold/25 bg-gold/[0.06] p-6">
+          <div className="mt-8 flex items-start gap-4 rounded-lg border border-amber-500/20 bg-amber-500/5 p-6">
             <FgLogo size="sm" showText={false} className="shrink-0" />
             <div>
               <p className="text-sm font-semibold">FG Media Group</p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Advertising across HIT News · Happy India Times · Kurukshetra · AP Media
+              <p className="mt-1 text-xs text-gray-400">
+                Advertising across HIT News · Happy India Times · Kurukshetra · InViGIL
               </p>
             </div>
           </div>
         </div>
 
-        <form
-          onSubmit={onSubmit}
-          className="rounded-3xl border border-border bg-surface p-8 md:p-12"
-        >
-          <h2 className="font-serif text-3xl">Send a Message</h2>
+        <FormPanel className="!p-8 md:!p-12">
+          <h2 className="text-2xl font-bold md:text-3xl">Send a Message</h2>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
-            <div>
-              <label className={labelClass} htmlFor="name">
-                Full Name <span className="text-gold">*</span>
-              </label>
-              <input id="name" name="name" required placeholder="John Smith" className={fieldClass} />
-              {errors.name && <p className="mt-1 text-xs text-en">{errors.name}</p>}
+          <form onSubmit={onSubmit} className="mt-8 space-y-6">
+            <div className="grid gap-6 sm:grid-cols-2">
+              <div>
+                <label className={labelClass} htmlFor="name">
+                  Full Name *
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  required
+                  placeholder="John Smith"
+                  className={fieldClass}
+                />
+                {errors.name && <p className={errorClass}>{errors.name}</p>}
+              </div>
+              <div>
+                <label className={labelClass} htmlFor="email">
+                  Email Address *
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  placeholder="name@example.com"
+                  className={fieldClass}
+                />
+                {errors.email && <p className={errorClass}>{errors.email}</p>}
+              </div>
+              <div>
+                <label className={labelClass} htmlFor="company">
+                  Company / Organisation
+                </label>
+                <input
+                  id="company"
+                  name="company"
+                  placeholder="Your Organisation"
+                  className={fieldClass}
+                />
+              </div>
+              <div>
+                <label className={labelClass} htmlFor="type">
+                  Inquiry Type
+                </label>
+                <select id="type" name="type" className={selectClass} defaultValue="">
+                  <option value="" disabled>Select type...</option>
+                  {inquiryTypes.map((t) => (
+                    <option key={t} value={t}>{t}</option>
+                  ))}
+                </select>
+              </div>
             </div>
+
             <div>
-              <label className={labelClass} htmlFor="email">
-                Email Address <span className="text-gold">*</span>
+              <label className={labelClass} htmlFor="message">
+                Message *
               </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="email"
+              <textarea
+                id="message"
+                name="message"
                 required
-                placeholder="name@example.com"
-                className={fieldClass}
+                rows={6}
+                placeholder="Tell us how we can help..."
+                className={textareaClass}
               />
-              {errors.email && <p className="mt-1 text-xs text-en">{errors.email}</p>}
+              {errors.message && <p className={errorClass}>{errors.message}</p>}
             </div>
-            <div>
-              <label className={labelClass} htmlFor="company">
-                Company / Organisation
-              </label>
-              <input
-                id="company"
-                name="company"
-                placeholder="Your Organisation"
-                className={fieldClass}
-              />
-            </div>
-            <div>
-              <label className={labelClass} htmlFor="type">
-                Inquiry Type
-              </label>
-              <select id="type" name="type" className={fieldClass} defaultValue="">
-                <option value="" disabled>
-                  Select type...
-                </option>
-                {inquiryTypes.map((t) => (
-                  <option key={t} value={t}>
-                    {t}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
 
-          <div className="mt-6">
-            <label className={labelClass} htmlFor="message">
-              Message <span className="text-gold">*</span>
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              required
-              rows={6}
-              placeholder="Tell us how we can help..."
-              className={fieldClass}
-            />
-            {errors.message && <p className="mt-1 text-xs text-en">{errors.message}</p>}
-          </div>
-
-          <button
-            type="submit"
-            disabled={sending}
-            className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold px-7 py-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
-          >
-            <Send className="h-4 w-4" /> {sending ? "Sending..." : "Send Message"}
-          </button>
-        </form>
+            <button type="submit" disabled={sending} className={submitButtonClass}>
+              <span className="inline-flex items-center justify-center gap-2">
+                <Send className="h-4 w-4" />
+                {sending ? "Sending..." : "Send Message"}
+              </span>
+            </button>
+          </form>
+        </FormPanel>
       </section>
     </>
   );

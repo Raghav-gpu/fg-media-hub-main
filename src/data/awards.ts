@@ -113,33 +113,33 @@ export const excellenceAwards = [
 export const invigilFeatures = [
   {
     icon: Brain,
-    color: "text-teaser",
+    color: "text-viera",
     title: "Core Engines",
-    text: "Powered by ViERA verification and a proprietary Fact Score Engine, with deterministically calculated payouts every 5 minutes.",
+    text: "Powered by ViERA (Virtual Intelligence Enabled Real Avatar) verification and a proprietary Fact Score Engine, ensuring deterministically calculated payouts every 5 minutes.",
   },
   {
     icon: Layers,
     color: "text-gold",
     title: "Spatial Evidentiary Journalism",
-    text: "AR, WebXR, and multimodal RAG pipelines project 3D investigative scenes directly into physical living environments.",
+    text: "Integrates Augmented Reality (AR), WebXR, and multimodal RAG pipelines to project 3D investigative scenes directly into physical living environments.",
   },
   {
     icon: Store,
     color: "text-ka",
     title: "The Show Room & Events Engine",
-    text: "Digital storefront with an autonomous ViERA Business Manager, Tharangam podcasts, E-Papers, and C2PA-verified event ticketing.",
+    text: "A unique digital storefront equipped with an autonomous ViERA Business Manager, Tharangam audio podcasts, E-Papers, and C2PA-verified cryptographic event ticketing.",
   },
   {
     icon: Home,
     color: "text-te",
     title: "ViERA Family & Smart Home IoT",
-    text: "Connects family micro-networks to smart appliances and enables Smart TV tuitions with real-time AR posture and focus telemetry.",
+    text: "Connects family micro-networks to smart home appliances and enables interactive Smart TV tuitions backed by real-time AR posture and focus telemetry.",
   },
   {
     icon: ShieldCheck,
     color: "text-en",
     title: "Comprehensive Governance",
-    text: "Omni-channel Ads Manager, automated deepfake penalty loops, and a cascading legal defense matrix up to the Supreme Court.",
+    text: "Features an omni-channel Ads Manager, automated penalty loops for deepfakes, and a cascading legal defense matrix spanning up to the Supreme Court.",
   },
 ] as const;
 
@@ -165,30 +165,56 @@ export const selectionTimeline = [
   {
     step: 1,
     title: "National Nominations",
-    text: "Open call for nominations from individuals and organisations across India.",
+    text: "Open call for nominations from individuals, organisations, startups and government departments across India. Profiles and supporting evidence are collected for Special Edition consideration and HIT ViERA Awards evaluation.",
   },
   {
     step: 2,
     title: "Achievement Verification",
-    text: "Independent research, document review, and professional due diligence on every submission.",
+    text: "Independent research, document review and professional due diligence on every submission — verifying claims, impact metrics and authenticity of achievements.",
   },
   {
     step: 3,
     title: "Expert Panel Evaluation",
-    text: "A multi-disciplinary panel assesses impact, leadership, and contribution to society.",
+    text: "A multi-disciplinary panel assesses impact, leadership, innovation and contribution to society. Public opinion surveys and social impact evaluation inform scoring.",
   },
   {
     step: 4,
     title: "National Jury Assessment",
-    text: "The National Jury conducts the final review and selects award recipients. Decisions are final.",
+    text: "The National Jury conducts the final review — innovation and leadership analysis, contribution to nation building, and overall excellence. Decisions of the Jury are final and binding.",
   },
 ];
+
+export const evaluationCriteria = [
+  "National Nominations",
+  "Achievement Verification",
+  "Independent Research",
+  "Professional Due Diligence",
+  "Public Opinion Surveys",
+  "Expert Panel Evaluation",
+  "National Jury Assessment",
+  "Innovation and Leadership Analysis",
+  "Social Impact Evaluation",
+  "Contribution to Nation Building",
+  "Overall Excellence Review",
+] as const;
 
 export const nomineeTypes = [
   "Individual",
   "Company / Organization",
   "Startup",
   "Government Official / Department",
+] as const;
+
+export const nominatorRelationshipOptions = [
+  "Self (Nominee)",
+  "Colleague",
+  "Manager / Supervisor",
+  "Client",
+  "Family Member",
+  "Friend",
+  "Professional Associate",
+  "Government Representative",
+  "Other",
 ] as const;
 
 export const nominationCategories = [
@@ -235,6 +261,7 @@ export const sponsorshipTiers = [
     name: "Super ViERA Sponsor",
     role: "Title Sponsor",
     investment: "₹ 20,00,000",
+    amountInr: 2000000,
     spots: 1,
     featured: true,
     gradient: "from-amber-200 via-yellow-400 to-amber-600",
@@ -253,6 +280,7 @@ export const sponsorshipTiers = [
     name: "Power ViERA Sponsor",
     role: "Co-Sponsor",
     investment: "₹ 15,00,000",
+    amountInr: 1500000,
     spots: 2,
     featured: false,
     gradient: "from-yellow-600 via-amber-500 to-yellow-700",
@@ -271,6 +299,7 @@ export const sponsorshipTiers = [
     name: "Golden ViERA Sponsor",
     role: "Associate Sponsor",
     investment: "₹ 10,00,000",
+    amountInr: 1000000,
     spots: 4,
     featured: false,
     gradient: "from-amber-700 via-yellow-600 to-amber-800",
@@ -288,6 +317,7 @@ export const sponsorshipTiers = [
     name: "Silver ViERA Sponsor",
     role: "Partner Sponsor",
     investment: "₹ 5,00,000",
+    amountInr: 500000,
     spots: 10,
     featured: false,
     gradient: "from-slate-300 via-gray-200 to-slate-400",

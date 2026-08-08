@@ -6,8 +6,20 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { FileDropzone } from "@/components/awards/FileDropzone";
-import { fieldClass, labelClass } from "@/components/awards/form-styles";
-import { nominationCategories, nomineeTypes, publicationOptions } from "@/data/awards";
+import {
+  checkboxBoxClass,
+  errorClass,
+  fieldClass,
+  labelClass,
+  primaryInlineButtonClass,
+  radioCardClass,
+  secondaryButtonClass,
+  selectClass,
+  submitButtonClass,
+  textareaClass,
+} from "@/components/awards/form-styles";
+import { FormPanel, FormSectionHeader, FormSuccessState } from "@/components/awards/FormPrimitives";
+import { nominationCategories, nomineeTypes, nominatorRelationshipOptions, publicationOptions } from "@/data/awards";
 import {
   emailField,
   nameField,
@@ -50,11 +62,11 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>;
 
 const STEPS = [
-  "Nominator",
-  "Nominee",
-  "Categories",
+  "Nominator Information",
+  "Nominee Details",
+  "Categories & Publications",
   "Justification",
-  "Media",
+  "Attachments",
   "Declaration",
 ] as const;
 
@@ -71,6 +83,7 @@ export function NominationWizard() {
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
   const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
   const [profilePhoto, setProfilePhoto] = useState<File | null>(null);
   const [supportingDocs, setSupportingDocs] = useState<File | null>(null);
   const [videoFile, setVideoFile] = useState<File | null>(null);
@@ -94,6 +107,7 @@ export function NominationWizard() {
   } = form;
 
   const publications = watch("publications") ?? [];
+  const nomineeType = watch("nomineeType");
   const executiveSummary = watch("executiveSummary") ?? "";
   const summaryWords = wordCount(executiveSummary);
 
@@ -126,409 +140,400 @@ export function NominationWizard() {
     setSubmitting(true);
     await new Promise((r) => setTimeout(r, 800));
     setSubmitting(false);
-    toast.success("Nomination submitted successfully. Thank you!");
-    void navigate({ to: "/awards" });
+    setSubmitted(true);
     void data;
     void supportingDocs;
     void videoFile;
+    setTimeout(() => {
+      void navigate({ to: "/awards" });
+    }, 4000);
+  }
+
+  if (submitted) {
+    return (
+      <FormSuccessState
+        title="Nomination Submitted Successfully"
+        message="Thank you for your submission. The National Jury will review the profile. You will be contacted at the provided email."
+      />
+    );
   }
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="rounded-3xl border border-border bg-surface p-6 shadow-2xl shadow-black/20 sm:p-8 md:p-10 lg:p-12"
-    >
-      <nav aria-label="Nomination steps" className="mb-10">
-        <div className="flex gap-1">
-          {STEPS.map((label, i) => (
-            <div
-              key={label}
-              aria-current={i === step ? "step" : undefined}
-              className={`h-1 flex-1 rounded-full transition-colors ${
-                i <= step ? "bg-gold" : "bg-border"
-              }`}
-              title={label}
-            />
-          ))}
-        </div>
-        <p className="mt-3 text-xs text-muted-foreground">
-          Step {step + 1} of {STEPS.length}: <span className="text-foreground">{STEPS[step]}</span>
+    <FormPanel>
+      <div className="mb-10 text-center">
+        <h1 className="text-2xl font-bold text-foreground md:text-3xl">
+          HIT Awards & Special Edition
+        </h1>
+        <p className="mt-2 text-sm font-medium text-amber-500 md:text-base">
+          Official Comprehensive Nomination Portal
         </p>
-      </nav>
+      </div>
 
-      {step === 0 && (
-        <div className="grid gap-6 sm:grid-cols-2">
-          <div>
-            <label className={labelClass} htmlFor="nominatorName">
-              Full Name <span className="text-gold">*</span>
-            </label>
-            <input id="nominatorName" {...register("nominatorName")} className={fieldClass} />
-            {errors.nominatorName && (
-              <p className="mt-1 text-xs text-en">{errors.nominatorName.message}</p>
-            )}
-          </div>
-          <div>
-            <label className={labelClass} htmlFor="nominatorOrg">
-              Organization / Affiliation
-            </label>
-            <input id="nominatorOrg" {...register("nominatorOrg")} className={fieldClass} />
-          </div>
-          <div>
-            <label className={labelClass} htmlFor="nominatorEmail">
-              Email Address <span className="text-gold">*</span>
-            </label>
-            <input
-              id="nominatorEmail"
-              type="email"
-              autoComplete="email"
-              placeholder="name@example.com"
-              {...register("nominatorEmail")}
-              className={fieldClass}
-            />
-            {errors.nominatorEmail && (
-              <p className="mt-1 text-xs text-en">{errors.nominatorEmail.message}</p>
-            )}
-          </div>
-          <div>
-            <label className={labelClass} htmlFor="nominatorPhone">
-              Phone / WhatsApp <span className="text-gold">*</span>
-            </label>
-            <input
-              id="nominatorPhone"
-              type="tel"
-              inputMode="numeric"
-              autoComplete="tel"
-              placeholder="10-digit mobile number"
-              maxLength={15}
-              {...register("nominatorPhone")}
-              className={fieldClass}
-            />
-            {errors.nominatorPhone && (
-              <p className="mt-1 text-xs text-en">{errors.nominatorPhone.message}</p>
-            )}
-          </div>
-          <div className="sm:col-span-2">
-            <label className={labelClass} htmlFor="relationship">
-              Relationship to Nominee
-            </label>
-            <input
-              id="relationship"
-              {...register("relationship")}
-              placeholder="e.g. Self, Colleague, Manager, Client"
-              className={fieldClass}
-            />
-          </div>
-        </div>
-      )}
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-10">
+        <FormSectionHeader step={step + 1} title={STEPS[step]} />
 
-      {step === 1 && (
-        <div className="space-y-6">
-          <div>
-            <p className={labelClass}>
-              Type of Nomination <span className="text-gold">*</span>
-            </p>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              {nomineeTypes.map((type) => (
-                <label
-                  key={type}
-                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-4 transition-colors ${
-                    watch("nomineeType") === type
-                      ? "border-gold/40 bg-gold/10"
-                      : "border-border bg-card hover:border-gold/20"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    value={type}
-                    {...register("nomineeType")}
-                    className="accent-gold"
-                  />
-                  <span className="text-sm">{type}</span>
-                </label>
-              ))}
-            </div>
-            {errors.nomineeType && (
-              <p className="mt-1 text-xs text-en">{errors.nomineeType.message}</p>
-            )}
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2">
+        {step === 0 && (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div>
-              <label className={labelClass} htmlFor="nomineeName">
-                Nominee Name <span className="text-gold">*</span>
+              <label className={labelClass} htmlFor="nominatorName">
+                Full Name *
               </label>
-              <input id="nomineeName" {...register("nomineeName")} className={fieldClass} />
-              {errors.nomineeName && (
-                <p className="mt-1 text-xs text-en">{errors.nomineeName.message}</p>
+              <input
+                id="nominatorName"
+                placeholder="John Doe"
+                {...register("nominatorName")}
+                className={fieldClass}
+              />
+              {errors.nominatorName && (
+                <p className={errorClass}>{errors.nominatorName.message}</p>
               )}
             </div>
             <div>
-              <label className={labelClass} htmlFor="nomineeDesignation">
-                Designation / Job Title
+              <label className={labelClass} htmlFor="nominatorOrg">
+                Organization / Affiliation
               </label>
               <input
-                id="nomineeDesignation"
-                {...register("nomineeDesignation")}
+                id="nominatorOrg"
+                placeholder="Company Inc."
+                {...register("nominatorOrg")}
                 className={fieldClass}
               />
             </div>
             <div>
-              <label className={labelClass} htmlFor="nomineePhone">
-                Contact Number <span className="text-gold">*</span>
+              <label className={labelClass} htmlFor="nominatorEmail">
+                Email Address *
               </label>
               <input
-                id="nomineePhone"
+                id="nominatorEmail"
+                type="email"
+                autoComplete="email"
+                placeholder="john@example.com"
+                {...register("nominatorEmail")}
+                className={fieldClass}
+              />
+              {errors.nominatorEmail && (
+                <p className={errorClass}>{errors.nominatorEmail.message}</p>
+              )}
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="nominatorPhone">
+                WhatsApp Number *
+              </label>
+              <input
+                id="nominatorPhone"
                 type="tel"
                 inputMode="numeric"
                 autoComplete="tel"
-                placeholder="10-digit mobile number"
+                placeholder="+91 00000 00000"
                 maxLength={15}
-                {...register("nomineePhone")}
+                {...register("nominatorPhone")}
                 className={fieldClass}
               />
-              {errors.nomineePhone && (
-                <p className="mt-1 text-xs text-en">{errors.nomineePhone.message}</p>
+              {errors.nominatorPhone && (
+                <p className={errorClass}>{errors.nominatorPhone.message}</p>
               )}
             </div>
             <div>
-              <label className={labelClass} htmlFor="nomineeEmail">
-                Email Address <span className="text-gold">*</span>
+              <label className={labelClass} htmlFor="relationship">
+                Relationship to Nominee
               </label>
-              <input
-                id="nomineeEmail"
-                type="email"
-                autoComplete="email"
-                placeholder="name@example.com"
-                {...register("nomineeEmail")}
-                className={fieldClass}
+              <select
+                id="relationship"
+                {...register("relationship")}
+                className={selectClass}
+                defaultValue=""
+              >
+                <option value="" disabled>Select relationship...</option>
+                {nominatorRelationshipOptions.map((option) => (
+                  <option key={option} value={option}>{option}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+        )}
+
+        {step === 1 && (
+          <div className="space-y-6">
+            <div>
+              <label className={labelClass}>Type of Nomination *</label>
+              <div className="flex flex-wrap gap-3 md:gap-4">
+                {nomineeTypes.map((type) => (
+                  <label key={type} className={radioCardClass(nomineeType === type)}>
+                    <input
+                      type="radio"
+                      value={type}
+                      {...register("nomineeType")}
+                      className="h-4 w-4 accent-amber-500"
+                    />
+                    <span className="text-xs md:text-sm">{type}</span>
+                  </label>
+                ))}
+              </div>
+              {errors.nomineeType && (
+                <p className={errorClass}>{errors.nomineeType.message}</p>
+              )}
+            </div>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div>
+                <label className={labelClass} htmlFor="nomineeName">
+                  Nominee Name *
+                </label>
+                <input id="nomineeName" {...register("nomineeName")} className={fieldClass} />
+                {errors.nomineeName && (
+                  <p className={errorClass}>{errors.nomineeName.message}</p>
+                )}
+              </div>
+              <div>
+                <label className={labelClass} htmlFor="nomineeDesignation">
+                  Designation / Job Title
+                </label>
+                <input
+                  id="nomineeDesignation"
+                  {...register("nomineeDesignation")}
+                  className={fieldClass}
+                />
+              </div>
+              <div>
+                <label className={labelClass} htmlFor="nomineePhone">
+                  Contact Number *
+                </label>
+                <input
+                  id="nomineePhone"
+                  type="tel"
+                  inputMode="numeric"
+                  autoComplete="tel"
+                  placeholder="10-digit mobile number"
+                  maxLength={15}
+                  {...register("nomineePhone")}
+                  className={fieldClass}
+                />
+                {errors.nomineePhone && (
+                  <p className={errorClass}>{errors.nomineePhone.message}</p>
+                )}
+              </div>
+              <div>
+                <label className={labelClass} htmlFor="nomineeEmail">
+                  Email Address *
+                </label>
+                <input
+                  id="nomineeEmail"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="name@example.com"
+                  {...register("nomineeEmail")}
+                  className={fieldClass}
+                />
+                {errors.nomineeEmail && (
+                  <p className={errorClass}>{errors.nomineeEmail.message}</p>
+                )}
+              </div>
+              <div>
+                <label className={labelClass} htmlFor="nomineeLocation">
+                  Location *
+                </label>
+                <input
+                  id="nomineeLocation"
+                  placeholder="City, State, Country"
+                  {...register("nomineeLocation")}
+                  className={fieldClass}
+                />
+                {errors.nomineeLocation && (
+                  <p className={errorClass}>{errors.nomineeLocation.message}</p>
+                )}
+              </div>
+              <div className="md:col-span-2">
+                <label className={labelClass} htmlFor="nomineeSocial">
+                  Social Media Links
+                </label>
+                <textarea
+                  id="nomineeSocial"
+                  {...register("nomineeSocial")}
+                  rows={3}
+                  placeholder="LinkedIn, Twitter/X, Instagram, Website..."
+                  className={textareaClass}
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {step === 2 && (
+          <div className="space-y-6">
+            <div>
+              <label className={labelClass} htmlFor="category">
+                HIT Awards Nomination Category *
+              </label>
+              <select id="category" {...register("category")} className={selectClass} defaultValue="">
+                <option value="" disabled>Select Category...</option>
+                {nominationCategories.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
+              {errors.category && <p className={errorClass}>{errors.category.message}</p>}
+            </div>
+            <div>
+              <label className={labelClass}>Preferred Publication *</label>
+              <div className="space-y-3">
+                {publicationOptions.map((pub) => (
+                  <label
+                    key={pub}
+                    className={radioCardClass(publications.includes(pub))}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={publications.includes(pub)}
+                      onChange={() => togglePublication(pub)}
+                      className="h-4 w-4 accent-amber-500"
+                    />
+                    <span className="text-xs md:text-sm">{pub}</span>
+                  </label>
+                ))}
+              </div>
+              {errors.publications && (
+                <p className={errorClass}>{errors.publications.message}</p>
+              )}
+            </div>
+          </div>
+        )}
+
+        {step === 3 && (
+          <div className="space-y-6">
+            <div>
+              <div className="mb-2 flex items-center justify-between">
+                <label className={labelClass} htmlFor="executiveSummary">
+                  Executive Summary (Max 100 words) *
+                </label>
+                <span
+                  className={`text-xs ${summaryWords > 100 ? "text-en" : "text-gray-500"}`}
+                >
+                  {summaryWords}/100 words
+                </span>
+              </div>
+              <textarea
+                id="executiveSummary"
+                {...register("executiveSummary")}
+                rows={4}
+                placeholder="Briefly summarize why this nominee is being recommended..."
+                className={textareaClass}
               />
-              {errors.nomineeEmail && (
-                <p className="mt-1 text-xs text-en">{errors.nomineeEmail.message}</p>
+              {errors.executiveSummary && (
+                <p className={errorClass}>{errors.executiveSummary.message}</p>
               )}
             </div>
             <div>
-              <label className={labelClass} htmlFor="nomineeLocation">
-                Location <span className="text-gold">*</span>
+              <label className={labelClass} htmlFor="achievement">
+                Detailed Description of Achievement *
               </label>
-              <input
-                id="nomineeLocation"
-                {...register("nomineeLocation")}
-                placeholder="City, State, Country"
-                className={fieldClass}
-              />
-              {errors.nomineeLocation && (
-                <p className="mt-1 text-xs text-en">{errors.nomineeLocation.message}</p>
+              <textarea id="achievement" {...register("achievement")} rows={5} className={textareaClass} />
+              {errors.achievement && (
+                <p className={errorClass}>{errors.achievement.message}</p>
               )}
             </div>
-            <div className="sm:col-span-2">
-              <label className={labelClass} htmlFor="nomineeSocial">
-                Social Media Links
+            <div>
+              <label className={labelClass} htmlFor="impact">
+                Measurable Impact and Outcomes
+              </label>
+              <textarea id="impact" {...register("impact")} rows={4} className={textareaClass} />
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="futureGoals">
+                Future Goals & Vision
               </label>
               <textarea
-                id="nomineeSocial"
-                {...register("nomineeSocial")}
-                rows={3}
-                placeholder="LinkedIn, Twitter/X, Instagram, Website..."
-                className={fieldClass}
+                id="futureGoals"
+                {...register("futureGoals")}
+                rows={4}
+                className={textareaClass}
               />
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {step === 2 && (
-        <div className="space-y-6">
-          <div>
-            <label className={labelClass} htmlFor="category">
-              HIT Awards Nomination Category <span className="text-gold">*</span>
-            </label>
-            <select id="category" {...register("category")} className={fieldClass} defaultValue="">
-              <option value="" disabled>
-                Select category...
-              </option>
-              {nominationCategories.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-            {errors.category && <p className="mt-1 text-xs text-en">{errors.category.message}</p>}
-          </div>
-          <div>
-            <p className={labelClass}>
-              Preferred Publication <span className="text-gold">*</span>
-            </p>
-            <div className="mt-3 space-y-3">
-              {publicationOptions.map((pub) => (
-                <label
-                  key={pub}
-                  className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition-colors ${
-                    publications.includes(pub)
-                      ? "border-gold/40 bg-gold/10"
-                      : "border-border bg-card"
-                  }`}
-                >
-                  <input
-                    type="checkbox"
-                    checked={publications.includes(pub)}
-                    onChange={() => togglePublication(pub)}
-                    className="accent-gold"
-                  />
-                  <span className="text-sm">{pub}</span>
-                </label>
-              ))}
+        {step === 4 && (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <FileDropzone
+                label="Profile Photo / Logo"
+                required
+                accept="image/jpeg,image/png,image/webp"
+                hint="JPG, PNG up to 5MB"
+                value={profilePhoto}
+                onChange={setProfilePhoto}
+              />
+              <FileDropzone
+                label="Supporting Documents"
+                variant="document"
+                accept=".pdf,.doc,.docx,.ppt,.pptx,application/pdf"
+                hint="PDF, DOCX up to 10MB"
+                value={supportingDocs}
+                onChange={setSupportingDocs}
+              />
             </div>
-            {errors.publications && (
-              <p className="mt-1 text-xs text-en">{errors.publications.message}</p>
-            )}
-          </div>
-        </div>
-      )}
-
-      {step === 3 && (
-        <div className="space-y-6">
-          <div>
-            <div className="flex items-center justify-between">
-              <label className={labelClass} htmlFor="executiveSummary">
-                Executive Summary <span className="text-gold">*</span>
+            <FileDropzone
+              label="Introduction or Showcase Video (Max 3 minutes)"
+              accept="video/mp4,video/quicktime"
+              hint="MP4, MOV supported"
+              value={videoFile}
+              onChange={setVideoFile}
+            />
+            <div>
+              <label className={labelClass} htmlFor="altVideoLink">
+                Alternative Video Link
               </label>
-              <span
-                className={`text-xs ${summaryWords > 100 ? "text-en" : "text-muted-foreground"}`}
-              >
-                {summaryWords}/100 words
-              </span>
+              <input
+                id="altVideoLink"
+                type="url"
+                placeholder="https://youtube.com/... or Google Drive link"
+                {...register("altVideoLink")}
+                className={fieldClass}
+              />
+              {errors.altVideoLink && (
+                <p className={errorClass}>{errors.altVideoLink.message}</p>
+              )}
             </div>
-            <textarea
-              id="executiveSummary"
-              {...register("executiveSummary")}
-              rows={4}
-              placeholder="Briefly summarize why this nominee is being recommended (max 100 words)."
-              className={fieldClass}
-            />
-            {errors.executiveSummary && (
-              <p className="mt-1 text-xs text-en">{errors.executiveSummary.message}</p>
-            )}
           </div>
-          <div>
-            <label className={labelClass} htmlFor="achievement">
-              Detailed Description of Achievement <span className="text-gold">*</span>
-            </label>
-            <textarea
-              id="achievement"
-              {...register("achievement")}
-              rows={5}
-              className={fieldClass}
-            />
-            {errors.achievement && (
-              <p className="mt-1 text-xs text-en">{errors.achievement.message}</p>
-            )}
-          </div>
-          <div>
-            <label className={labelClass} htmlFor="impact">
-              Measurable Impact and Outcomes
-            </label>
-            <textarea id="impact" {...register("impact")} rows={4} className={fieldClass} />
-          </div>
-          <div>
-            <label className={labelClass} htmlFor="futureGoals">
-              Future Goals & Vision
-            </label>
-            <textarea
-              id="futureGoals"
-              {...register("futureGoals")}
-              rows={4}
-              className={fieldClass}
-            />
-          </div>
-        </div>
-      )}
+        )}
 
-      {step === 4 && (
-        <div className="space-y-6">
-          <FileDropzone
-            label="High-Resolution Profile Photo / Company Logo"
-            required
-            accept="image/jpeg,image/png,image/webp"
-            hint="JPG, PNG supported"
-            value={profilePhoto}
-            onChange={setProfilePhoto}
-          />
-          <FileDropzone
-            label="Supporting Documents"
-            accept=".pdf,.doc,.docx,.ppt,.pptx,application/pdf"
-            hint="PDF, DOCX, PPTX supported"
-            value={supportingDocs}
-            onChange={setSupportingDocs}
-          />
-          <FileDropzone
-            label="Introduction or Showcase Video (Max 3 minutes)"
-            accept="video/mp4,video/quicktime"
-            hint="MP4, MOV supported"
-            value={videoFile}
-            onChange={setVideoFile}
-          />
+        {step === 5 && (
           <div>
-            <label className={labelClass} htmlFor="altVideoLink">
-              Alternative Video Link
+            <label className={checkboxBoxClass}>
+              <input
+                type="checkbox"
+                {...register("declaration")}
+                className="mt-1 h-5 w-5 shrink-0 accent-amber-500"
+              />
+              <span className="text-xs leading-relaxed text-gray-300 md:text-sm">
+                I confirm that the information provided is accurate and authentic. I grant FG
+                MEDIA GROUP the rights to utilize the submitted details and media for publication
+                and the HIT Awards consideration process.
+              </span>
             </label>
-            <input
-              id="altVideoLink"
-              type="url"
-              {...register("altVideoLink")}
-              placeholder="https://youtube.com/... or Google Drive link"
-              className={fieldClass}
-            />
-            {errors.altVideoLink && (
-              <p className="mt-1 text-xs text-en">{errors.altVideoLink.message}</p>
+            {errors.declaration && (
+              <p className={`mt-2 ${errorClass}`}>{errors.declaration.message}</p>
             )}
           </div>
-        </div>
-      )}
+        )}
 
-      {step === 5 && (
-        <div>
-          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-border bg-card p-6">
-            <input type="checkbox" {...register("declaration")} className="mt-1 accent-gold" />
-            <span className="text-sm leading-relaxed text-muted-foreground">
-              I confirm that the information provided is accurate and authentic to the best of my
-              knowledge. I grant FG MEDIA GROUP the rights to utilize the submitted details and
-              media for publication in the Special Editions and for the HIT Awards consideration
-              process. <span className="text-gold">*</span>
-            </span>
-          </label>
-          {errors.declaration && (
-            <p className="mt-2 text-xs text-en">{errors.declaration.message}</p>
+        <div className="flex flex-wrap gap-4">
+          {step > 0 && (
+            <button type="button" onClick={prevStep} className={secondaryButtonClass}>
+              <ArrowLeft className="h-4 w-4" /> Back
+            </button>
+          )}
+          {step < STEPS.length - 1 ? (
+            <button type="button" onClick={nextStep} className={primaryInlineButtonClass}>
+              Next <ArrowRight className="h-4 w-4" />
+            </button>
+          ) : (
+            <button type="submit" disabled={submitting} className={submitButtonClass}>
+              <span className="inline-flex items-center justify-center gap-2">
+                <Send className="h-4 w-4" />
+                {submitting ? "Submitting..." : "Submit Nomination Officially"}
+              </span>
+            </button>
           )}
         </div>
-      )}
-
-      <div className="mt-10 flex flex-wrap gap-4">
-        {step > 0 && (
-          <button
-            type="button"
-            onClick={prevStep}
-            className="inline-flex items-center gap-2 rounded-xl border border-border px-6 py-3.5 text-sm font-medium transition-colors hover:bg-accent"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back
-          </button>
-        )}
-        {step < STEPS.length - 1 ? (
-          <button
-            type="button"
-            onClick={nextStep}
-            className="inline-flex items-center gap-2 rounded-xl bg-gold px-7 py-3.5 text-sm font-semibold text-primary-foreground hover:opacity-90"
-          >
-            Next <ArrowRight className="h-4 w-4" />
-          </button>
-        ) : (
-          <button
-            type="submit"
-            disabled={submitting}
-            className="inline-flex items-center gap-2 rounded-xl bg-gold px-7 py-3.5 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-60"
-          >
-            <Send className="h-4 w-4" /> {submitting ? "Submitting..." : "Submit Nomination"}
-          </button>
-        )}
-      </div>
-    </form>
+      </form>
+    </FormPanel>
   );
 }

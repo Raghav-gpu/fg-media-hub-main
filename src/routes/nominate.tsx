@@ -1,6 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { NominateBrief } from "@/components/awards/NominateBrief";
-import { NominateFormExtras } from "@/components/awards/NominateFormExtras";
 import { NominationWizard } from "@/components/awards/NominationWizard";
 import { heroImages } from "@/data/awards";
 import { Toaster } from "@/components/ui/sonner";
@@ -39,17 +38,23 @@ function Nominate() {
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/40 via-background/90 to-background" />
 
-        <div className="relative mx-auto max-w-7xl px-6 py-10 md:py-14 lg:py-16">
-          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] lg:gap-12 xl:gap-16">
-            <div className="order-2 lg:order-1">
+        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:py-16">
+          <Link
+            to="/awards"
+            className="mb-8 flex items-center text-sm font-medium text-amber-500 hover:underline"
+          >
+            ← Back to Awards
+          </Link>
+
+          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.62fr)_minmax(0,1.38fr)] lg:gap-10 xl:grid-cols-[minmax(0,0.55fr)_minmax(0,1.45fr)] xl:gap-14">
+            <div className="lg:max-w-md">
               <NominateBrief />
             </div>
 
-            <div className="order-1 flex flex-col gap-6 lg:order-2">
+            <div className="lg:pl-2 xl:pl-6">
               <div className="lg:sticky lg:top-24 lg:self-start">
                 <NominationWizard />
               </div>
-              <NominateFormExtras />
             </div>
           </div>
         </div>

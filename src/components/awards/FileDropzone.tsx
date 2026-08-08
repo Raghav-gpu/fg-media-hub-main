@@ -1,11 +1,13 @@
-import { Upload, X } from "lucide-react";
+import { FileText, ImageIcon, Upload, X } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
+import { fileDropzoneClass, labelClass } from "@/components/awards/form-styles";
 
 type FileDropzoneProps = {
   label: string;
   required?: boolean;
   accept?: string;
   hint?: string;
+  variant?: "image" | "document";
   value: File | null;
   onChange: (file: File | null) => void;
 };
@@ -15,6 +17,7 @@ export function FileDropzone({
   required,
   accept,
   hint,
+  variant = "image",
   value,
   onChange,
 }: FileDropzoneProps) {
@@ -35,11 +38,13 @@ export function FileDropzone({
     if (file) handleFile(file);
   };
 
+  const Icon = variant === "document" ? FileText : ImageIcon;
+  const hoverBorder = variant === "document" ? "hover:border-blue-500" : "hover:border-amber-500";
+  const iconHover =
+    variant === "document" ? "group-hover:text-blue-500" : "group-hover:text-amber-500";
+
   return (
     <div>
-      <p className="text-[0.65rem] tracking-[0.2em] text-muted-foreground uppercase">
-        {label} {required && <span className="text-gold">*</span>}
-      </p>
       <div
         role="button"
         tabIndex={0}
@@ -51,14 +56,21 @@ export function FileDropzone({
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
-        className={`mt-3 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 transition-colors ${
-          dragging ? "border-gold/50 bg-gold/5" : "border-border bg-black/30 hover:border-gold/30"
+        className={`group cursor-pointer ${fileDropzoneClass} ${hoverBorder} ${
+          dragging ? "border-amber-500 bg-amber-500/5" : ""
         }`}
       >
-        <Upload className="h-8 w-8 text-muted-foreground" />
+        <Icon
+          className={`mx-auto mb-3 h-8 w-8 text-gray-500 transition-colors ${iconHover}`}
+        />
+        <p className="text-sm font-medium text-gray-300">
+          {label} {required && <span className="text-amber-500">*</span>}
+        </p>
+        {hint && <p className="mt-1 text-xs text-gray-500">{hint}</p>}
+
         {value ? (
-          <div className="mt-3 flex items-center gap-2">
-            <span className="text-sm text-foreground">{value.name}</span>
+          <div className="mt-4 flex items-center justify-center gap-2">
+            <span className="text-sm text-gray-300">{value.name}</span>
             <button
               type="button"
               onClick={(e) => {
@@ -66,20 +78,19 @@ export function FileDropzone({
                 handleFile(null);
                 if (inputRef.current) inputRef.current.value = "";
               }}
-              className="rounded-full p-1 hover:bg-accent"
+              className="rounded-full p-1 hover:bg-gray-800"
               aria-label="Remove file"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         ) : (
-          <>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Drag and drop or <span className="text-gold">browse</span>
-            </p>
-            {hint && <p className="mt-1 text-xs text-muted-foreground/70">{hint}</p>}
-          </>
+          <p className="mt-4 text-sm text-gray-400">
+            <Upload className="mr-1 inline h-4 w-4" />
+            Drag and drop or browse
+          </p>
         )}
+
         <input
           ref={inputRef}
           type="file"
@@ -88,6 +99,17 @@ export function FileDropzone({
           onChange={(e) => handleFile(e.target.files?.[0] ?? null)}
         />
       </div>
+      {!value && (
+        <label className={`mt-3 block ${labelClass}`}>
+          <input
+            type="file"
+            accept={accept}
+            required={required}
+            className="w-full text-sm text-gray-400 file:mr-4 file:rounded-full file:border-0 file:bg-amber-500/10 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-amber-500 hover:file:bg-amber-500/20"
+            onChange={(e) => handleFile(e.target.files?.[0] ?? null)}
+          />
+        </label>
+      )}
     </div>
   );
 }
